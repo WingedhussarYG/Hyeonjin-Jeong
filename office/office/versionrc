@@ -1,0 +1,10 @@
+[Version]
+AllLanguages=en-US
+buildid=efaf0670b4d055f838a2849becb10f08aa06a257
+ExtensionUpdateURL=https://updateexte.libreoffice.org/ExtensionUpdateService/check.Update
+UpdateChannel=
+ReferenceOOoMajorMinor=4.1
+UpdateID=ZetaOffice_24_en-US
+UpdateURL=
+UpdateUserAgent=<PRODUCT> (${buildid}; ${_OS}; ${_ARCH}; <OPTIONAL_OS_HW_DATA>)
+Vendor=allotropia software GmbH

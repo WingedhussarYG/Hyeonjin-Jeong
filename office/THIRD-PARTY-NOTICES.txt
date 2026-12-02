@@ -1,0 +1,20 @@
+Lucid Writer 0.2.0
+
+This independent application integrates rhwp 0.8.7, copyright (c) 2025-2026 Edward Kim, under the MIT License. The complete rhwp MIT license is in RHWP-LICENSE.txt. Upstream: https://github.com/edwardkim/rhwp
+The original engine is integrated as self-hosted browser assets. Lucid additions include its application shell, checked export adapter, local recovery, original-file retention, and desktop packaging. It is not affiliated with, sponsored by, or endorsed by Hancom Inc.
+
+Electron 44.7.0 is distributed with desktop packages. Electron's LICENSE and LICENSES.chromium.html are included with the platform runtime.
+
+Bundled fonts and their authoritative upstream inventory: rhwp/fonts/FONTS.md.
+Font license texts are included under rhwp/fonts/licenses/ and rhwp/fonts/SourceHanSerifK-OFL.txt. Proprietary Hancom and Microsoft fonts are not bundled. External web-font downloads are disabled in this distribution.
+
+Hancom, Hangul, HWP, and HWPX are marks of their respective owners.
+본 제품은 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발한 rhwp를 사용합니다.
+
+Lucid Writer application additions, including the PDF integration: AGPL-3.0-or-later. Full license: AGPL-3.0.txt. Preferred source and build instructions: sources/README.txt and sources/Lucid-Writer-0.2.0-source.zip.
+MuPDF 1.28.1, Copyright Artifex Software, Inc.: AGPL-3.0-or-later. Complete corresponding source: sources/mupdf-1.28.1-source.tar.gz.
+LibreOffice/ZetaOffice: MPL-2.0 / LGPLv3+; Qt LGPLv3 components. Source locations and exact runtime build ID are in sources/README.txt; license copies in office/licenses/.
+ZetaJS: MIT, office/ZETAJS-LICENSE.txt.
+Tesseract.js 7.0.0, Tesseract WASM core, Korean and English tessdata_fast models: Apache-2.0. Notices under vendor/tesseract/.
+NanumGothic and NanumMyeongjo TTF files were decoded from the existing OFL font distributions without design changes.
+Microsoft, Word, Hancom, ezPDF, LibreOffice and ZetaOffice are marks of their respective owners; this app is independent and does not claim their certification.
