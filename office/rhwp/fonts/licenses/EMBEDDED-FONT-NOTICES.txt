@@ -1,0 +1,236 @@
+Cafe24Ssurround-v2.0.woff2
+14: https://fonts.cafe24.com
+0: Copyright © Cafe24 Corp. All Rights Reserved.
+7: Cafe24 Ssurround is a trademark of Cafe24
+8: Cafe24 Corp.
+9: thkim & hmlim
+
+Cafe24Supermagic-Regular-v1.0.woff2
+0: Copyright ⓒ Cafe24 Corp. All Rights Reserved.
+7: Cafe24 Supermagic is a trademark of Cafe24.
+8: Cafe24 Corp.
+9: thkim & hmlim
+14: https://fonts.cafe24.com
+
+D2Coding-Bold.woff2
+0: Copyright (c) 2015-2016 NHN Corporation. All rights reserved. Font designed by FONTRIX Inc.
+7: D2Coding Bold is a registered trademark of NHN Corporation.
+8: NHN Corporation
+9: Yong-Rak Park; Jeong-Hwan Yoon; Sang-Min Lee;
+9: 박용락; 윤정환; 이상민;
+13: This Font Software is licensed under the SIL Open Font License, Version 1.1.
+14: http://dev.naver.com/wiki/nanumfont/index.php/OpenFontLicense
+
+D2Coding-Regular.woff2
+0: Copyright (c) 2015-2016 NHN Corporation. All rights reserved. Font designed by FONTRIX Inc.
+7: D2Coding is a registered trademark of NHN Corporation.
+8: NHN Corporation
+9: Yong-Rak Park; Jeong-Hwan Yoon; Sang-Min Lee;
+9: 박용락; 윤정환; 이상민;
+13: This Font Software is licensed under the SIL Open Font License, Version 1.1.
+14: http://dev.naver.com/wiki/nanumfont/index.php/OpenFontLicense
+
+GowunBatang-Bold.woff2
+0: Copyright 2021 The Gowun Batang Project Authors (https://github.com/yangheeryu/Gowun-Batang)
+14: https://scripts.sil.org/OFL
+
+GowunBatang-Regular.woff2
+0: Copyright 2021 The Gowun Batang Project Authors (https://github.com/yangheeryu/Gowun-Batang)
+14: https://scripts.sil.org/OFL
+
+GowunDodum-Regular.woff2
+0: Copyright 2021 The Gowun Dodum Project Authors (https://github.com/yangheeryu/Gowun-Dodum)
+14: https://scripts.sil.org/OFL
+
+Happiness-Sans-Bold.woff2
+0: Copyright © 2022 by THE HYUNDAI. All right reserved.
+7: Happiness Sans is a trademark of THE HYUNDAI.
+8: AG Typography Institute
+8: AG 타이포그라피연구소
+9: Ku Moa, Kim Seunghwan, Kim Jookyeong, Lee Noheul
+9: 구모아, 김주경, 김승환, 이노을
+
+Happiness-Sans-Regular.woff2
+0: Copyright © 2022 by THE HYUNDAI. All right reserved.
+7: Happiness Sans is a trademark of THE HYUNDAI.
+8: AG Typography Institute
+8: AG 타이포그라피연구소
+9: Ku Moa, Kim Seunghwan, Kim Jookyeong, Lee Noheul
+9: 구모아, 김주경, 김승환, 이노을
+
+Happiness-Sans-Title.woff2
+0: Copyright © 2022 by THE HYUNDAI. All right reserved.
+7: Happiness Sans is a trademark of THE HYUNDAI.
+8: AG Typography Institute
+8: AG 타이포그라피연구소
+9: Ku Moa, Kim Seunghwan, Kim Jookyeong, Lee Noheul
+9: 구모아, 김주경, 김승환, 이노을
+
+HappinessSansVF.woff2
+0: Copyright © 2022 by THE HYUNDAI. All right reserved.
+7: Happiness Sans is a trademark of THE HYUNDAI.
+8: AG Typography Institute
+8: AG 타이포그라피연구소
+9: Ku Moa, Kim Seunghwan, Kim Jookyeong, Lee Noheul
+9: 구모아, 김주경, 김승환, 이노을
+
+LatinModernMath-Regular.woff2
+0: Copyright 2012--2014 for Latin Modern Math OTF by B. Jackowski, P. Strzelczyk and P. Pianowski (on behalf of TeX users groups). This work is released under the GUST Font License -- see http://tug.org/fonts/licenses/GUST-FONT-LICENSE.txt for details.
+7: Please refer to the Copyright section for the font trademark attribution notices.
+
+NanumGothic-Bold.woff2
+0: Copyright © 2011 NHN Corporation. All rights reserved. Font designed by Sandoll Communications Inc.
+14: http://www.nhncorp.com
+
+NanumGothic-ExtraBold.woff2
+0: Copyright © 2011 NHN Corporation. All rights reserved. Font designed by Sandoll Communications Inc.
+14: http://www.nhncorp.com
+
+NanumGothic-Regular.woff2
+0: Copyright © 2011 NHN Corporation. All rights reserved. Font designed by Sandoll Communications Inc.
+14: http://www.nhncorp.com
+
+NanumGothicCoding-Bold.woff2
+0: Copyright © 2009 NHN Corporation. All rights reserved. Font designed by Sandoll Communications Inc.
+14: http://dev.naver.com/wiki/nanumfont/index.php/OpenFontLicense
+
+NanumGothicCoding-Regular.woff2
+0: Copyright © 2009 NHN Corporation. All rights reserved. Font designed by Sandoll Communications Inc.
+14: http://dev.naver.com/wiki/nanumfont/index.php/OpenFontLicense
+
+NanumMyeongjo-Bold.woff2
+0: Copyright © 2010 NHN Corporation. All rights reserved. Font designed by FONTRIX.
+14: http://www.nhncorp.com
+
+NanumMyeongjo-ExtraBold.woff2
+0: Copyright © 2010 NHN Corporation. All rights reserved. Font designed by FONTRIX.
+14: http://www.nhncorp.com
+
+NanumMyeongjo-Regular.woff2
+0: Copyright © 2010 NHN Corporation. All rights reserved. Font designed by FONTRIX.
+14: http://www.nhncorp.com
+
+NotoSansKR-Bold.woff2
+0: (c) 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+14: http://scripts.sil.org/OFL
+
+NotoSansKR-ExtraLight.woff2
+0: (c) 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+7: Source is a trademark of Adobe in the United States and/or other countries.
+8: Adobe
+9: Ryoko NISHIZUKA 西塚涼子 (kana, bopomofo & ideographs); Paul D. Hunt (Latin, Greek & Cyrillic); Sandoll Communications 산돌커뮤니케이션, Soo-young JANG 장수영 & Joo-yeon KANG 강주연 (hangul elements, letters & syllables)
+13: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
+14: http://scripts.sil.org/OFL
+
+NotoSansKR-Regular.woff2
+0: (c) 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+
+NotoSerifKR-Bold.woff2
+0: (c) 2017-2024 Adobe (http://www.adobe.com/).
+14: https://openfontlicense.org
+
+NotoSerifKR-Regular.woff2
+0: (c) 2017-2024 Adobe (http://www.adobe.com/).
+14: https://openfontlicense.org
+
+Pretendard-Black.woff2
+0: Copyright © 2023 Kil Hyung-jin
+0: Copyright © 2023 길형진
+7: Pretendard is a trademark of Kil Hyung-jin; Inter UI and Inter is a trademark of rsms; Source is a trademark of Adobe in the United States and/or other countries.
+8: Kil Hyung-jin
+8: 길형진
+9: Base glyphs from Inter by Rasmus Andersson; Hangeul glyphs from Noto Sans CJK(Source Han Sans) by Jang Soo-young and Kang Joo-yeon, Sandoll Communications; Kana glyphs from M PLUS 1p by Coji Morishita, UNDERFOREST DESIGN; Combined and redesigned to Pretendard by Kil Hyung-jin.
+13: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
+14: http://scripts.sil.org/OFL
+
+Pretendard-Bold.woff2
+0: Copyright © 2023 Kil Hyung-jin
+0: Copyright © 2023 길형진
+7: Pretendard is a trademark of Kil Hyung-jin; Inter UI and Inter is a trademark of rsms; Source is a trademark of Adobe in the United States and/or other countries.
+8: Kil Hyung-jin
+8: 길형진
+9: Base glyphs from Inter by Rasmus Andersson; Hangeul glyphs from Noto Sans CJK(Source Han Sans) by Jang Soo-young and Kang Joo-yeon, Sandoll Communications; Kana glyphs from M PLUS 1p by Coji Morishita, UNDERFOREST DESIGN; Combined and redesigned to Pretendard by Kil Hyung-jin.
+13: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
+14: http://scripts.sil.org/OFL
+
+Pretendard-ExtraBold.woff2
+0: Copyright © 2023 Kil Hyung-jin
+0: Copyright © 2023 길형진
+7: Pretendard is a trademark of Kil Hyung-jin; Inter UI and Inter is a trademark of rsms; Source is a trademark of Adobe in the United States and/or other countries.
+8: Kil Hyung-jin
+8: 길형진
+9: Base glyphs from Inter by Rasmus Andersson; Hangeul glyphs from Noto Sans CJK(Source Han Sans) by Jang Soo-young and Kang Joo-yeon, Sandoll Communications; Kana glyphs from M PLUS 1p by Coji Morishita, UNDERFOREST DESIGN; Combined and redesigned to Pretendard by Kil Hyung-jin.
+13: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
+14: http://scripts.sil.org/OFL
+
+Pretendard-ExtraLight.woff2
+0: Copyright © 2023 Kil Hyung-jin
+0: Copyright © 2023 길형진
+7: Pretendard is a trademark of Kil Hyung-jin; Inter UI and Inter is a trademark of rsms; Source is a trademark of Adobe in the United States and/or other countries.
+8: Kil Hyung-jin
+8: 길형진
+9: Base glyphs from Inter by Rasmus Andersson; Hangeul glyphs from Noto Sans CJK(Source Han Sans) by Jang Soo-young and Kang Joo-yeon, Sandoll Communications; Kana glyphs from M PLUS 1p by Coji Morishita, UNDERFOREST DESIGN; Combined and redesigned to Pretendard by Kil Hyung-jin.
+13: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
+14: http://scripts.sil.org/OFL
+
+Pretendard-Light.woff2
+0: Copyright © 2023 Kil Hyung-jin
+0: Copyright © 2023 길형진
+7: Pretendard is a trademark of Kil Hyung-jin; Inter UI and Inter is a trademark of rsms; Source is a trademark of Adobe in the United States and/or other countries.
+8: Kil Hyung-jin
+8: 길형진
+9: Base glyphs from Inter by Rasmus Andersson; Hangeul glyphs from Noto Sans CJK(Source Han Sans) by Jang Soo-young and Kang Joo-yeon, Sandoll Communications; Kana glyphs from M PLUS 1p by Coji Morishita, UNDERFOREST DESIGN; Combined and redesigned to Pretendard by Kil Hyung-jin.
+13: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
+14: http://scripts.sil.org/OFL
+
+Pretendard-Medium.woff2
+0: Copyright © 2023 Kil Hyung-jin
+0: Copyright © 2023 길형진
+7: Pretendard is a trademark of Kil Hyung-jin; Inter UI and Inter is a trademark of rsms; Source is a trademark of Adobe in the United States and/or other countries.
+8: Kil Hyung-jin
+8: 길형진
+9: Base glyphs from Inter by Rasmus Andersson; Hangeul glyphs from Noto Sans CJK(Source Han Sans) by Jang Soo-young and Kang Joo-yeon, Sandoll Communications; Kana glyphs from M PLUS 1p by Coji Morishita, UNDERFOREST DESIGN; Combined and redesigned to Pretendard by Kil Hyung-jin.
+13: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
+14: http://scripts.sil.org/OFL
+
+Pretendard-Regular.woff2
+0: Copyright © 2023 Kil Hyung-jin
+0: Copyright © 2023 길형진
+7: Pretendard is a trademark of Kil Hyung-jin; Inter UI and Inter is a trademark of rsms; Source is a trademark of Adobe in the United States and/or other countries.
+8: Kil Hyung-jin
+8: 길형진
+9: Base glyphs from Inter by Rasmus Andersson; Hangeul glyphs from Noto Sans CJK(Source Han Sans) by Jang Soo-young and Kang Joo-yeon, Sandoll Communications; Kana glyphs from M PLUS 1p by Coji Morishita, UNDERFOREST DESIGN; Combined and redesigned to Pretendard by Kil Hyung-jin.
+13: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
+14: http://scripts.sil.org/OFL
+
+Pretendard-SemiBold.woff2
+0: Copyright © 2023 Kil Hyung-jin
+0: Copyright © 2023 길형진
+7: Pretendard is a trademark of Kil Hyung-jin; Inter UI and Inter is a trademark of rsms; Source is a trademark of Adobe in the United States and/or other countries.
+8: Kil Hyung-jin
+8: 길형진
+9: Base glyphs from Inter by Rasmus Andersson; Hangeul glyphs from Noto Sans CJK(Source Han Sans) by Jang Soo-young and Kang Joo-yeon, Sandoll Communications; Kana glyphs from M PLUS 1p by Coji Morishita, UNDERFOREST DESIGN; Combined and redesigned to Pretendard by Kil Hyung-jin.
+13: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
+14: http://scripts.sil.org/OFL
+
+Pretendard-Thin.woff2
+0: Copyright © 2023 Kil Hyung-jin
+0: Copyright © 2023 길형진
+7: Pretendard is a trademark of Kil Hyung-jin; Inter UI and Inter is a trademark of rsms; Source is a trademark of Adobe in the United States and/or other countries.
+8: Kil Hyung-jin
+8: 길형진
+9: Base glyphs from Inter by Rasmus Andersson; Hangeul glyphs from Noto Sans CJK(Source Han Sans) by Jang Soo-young and Kang Joo-yeon, Sandoll Communications; Kana glyphs from M PLUS 1p by Coji Morishita, UNDERFOREST DESIGN; Combined and redesigned to Pretendard by Kil Hyung-jin.
+13: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
+14: http://scripts.sil.org/OFL
+
+SourceHanSerifK-OldHangul-subset.woff2
+0: © 2017-2024 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+
+SpoqaHanSans-Regular.woff2
+0: Copyright  2015 Spoqa (http://bi.spoqa.com/)
+7: SpoqaHanSans-Regular
+8: Spoqa (http://bi.spoqa.com)
+9: [Spoqa Han Sans] Dong-huui Kim   [Noto Sans] Ryoko NISHIZUKA  (kana & ideographs); Paul D. Hunt (Latin, Greek & Cyrillic); Wenlong ZHANG  (bopomofo); Sandoll Communication , Soo-young JANG  & Joo-yeon KANG  (hangul elements, letters & syllables) [Lato] Lukasz Dziedzic with Adam Twardoch and Botio Nikoltchev
+9: [Spoqa Han Sans] Dong-huui Kim 김동휘  [Noto Sans] Ryoko NISHIZUKA 西塚涼子 (kana & ideographs); Paul D. Hunt (Latin, Greek & Cyrillic); Wenlong ZHANG 张文龙 (bopomofo); Sandoll Communication 산돌커뮤니케이션, Soo-young JANG 장수영 & Joo-yeon KANG 강주연 (hangul elements, letters & syllables) [Lato] Lukasz Dziedzic with Adam Twardoch and Botio Nikoltchev
+13: This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.
+14: http://scripts.sil.org/OFL
