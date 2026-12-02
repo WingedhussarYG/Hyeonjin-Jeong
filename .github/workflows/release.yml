@@ -1,0 +1,58 @@
+# Builds every Lucid Studio package from this branch, publishes the GitHub release and
+# puts the web edition on the default branch (served by GitHub Pages).
+# Runs when the version file or this workflow changes on the source branch, or on request.
+name: Release Lucid Studio
+on:
+  push:
+    branches: [lucid-studio]
+    paths: ['desktop/package.json', '.github/workflows/release.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: lucid-studio-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Tests
+        run: |
+          node scripts/test-pdf-tools.mjs
+          node scripts/test-pdf-reader.mjs
+          node scripts/test-cut-model.mjs
+      - name: Build desktop packages, source archive and web edition
+        run: |
+          python3 scripts/build.py all --out dist
+          python3 scripts/build.py pages --out dist
+          ls -la dist
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(node -p "require('./desktop/package.json').version")
+          TAG="lucid-studio-$VERSION"
+          gh release delete "$TAG" --yes --cleanup-tag || true
+          gh release create "$TAG" dist/Lucid-Studio-*.zip dist/SHA256SUMS.txt \
+            --target "$GITHUB_SHA" --title "Lucid Studio $VERSION" --notes-file RELEASE-NOTES.md
+      - name: Put the web edition on the default branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(node -p "require('./desktop/package.json').version")
+          git clone --depth 1 --branch main "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" site
+          cd site
+          git rm -rq --ignore-unmatch . || true
+          cp -a ../dist/pages/. .
+          cp ../README.md README.md
+          git add -A
+          git -c user.name="lucid-studio-release" -c user.email="actions@users.noreply.github.com" commit -q -m "Lucid Studio $VERSION web edition" || echo "No change"
+          git push origin main
