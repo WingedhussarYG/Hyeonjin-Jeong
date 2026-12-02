@@ -87,7 +87,7 @@ node scripts/test-cloud.mjs         # 클라우드 작업공간 (node:sqlite)
   - Vector 메뉴 `Ji={File:[`, 동작 표 `zigzag:()=>`. Press 메뉴 `jr={File:[`, 동작 분기 `e==="align"`.
   - Stage 메뉴 `var ah={`, Board 동작 `case"autoGroup"`.
   - 고친 뒤 `node --check apps/<이름>/<파일>`로 문법을 확인합니다(모듈 파일은 `.mjs`로 복사해 확인).
-- **언어**: `localisation/strings-*.json`. 새로 쓴 한국어 문구는 사전에 없으면 그대로 표시됩니다.
+- **언어**: `localisation/strings-*.json`. 새로 쓴 한국어 문구는 사전에 없으면 그대로 표시됩니다. 런처(`apps/shell`, `web/studio`)는 문구를 추가할 때마다 6개 언어 사전에 같은 키를 넣어야 하며, `python3 scripts/check-launcher-languages.py`가 빠진 항목을 알려 줍니다. 값이 들어가는 문장은 `tr('{0}개 선택됨', n)`처럼 통째로 번역합니다.
 
 ## 7. 릴리스 절차
 

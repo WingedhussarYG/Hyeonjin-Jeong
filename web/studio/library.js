@@ -76,6 +76,7 @@ function downloadLink(item, url) {
   const link = document.createElement('a');
   link.href = url;
   link.download = safeName(item.file);
+  link.setAttribute('translate', 'no');
   link.textContent = item.name;
   return link;
 }
@@ -309,7 +310,7 @@ export function createLibrary({open, program = 'shell'} = {}) {
 
   async function remove(selection) {
     const ids = idsOf(selection);
-    if (!ids.length || !confirm('선택한 항목 ' + ids.length + '개를 이 브라우저의 루시드 라이브러리에서 삭제할까요?')) return false;
+    if (!ids.length || !confirm((window.LucidLocale?.t('선택한 항목 {0}개를 이 브라우저의 라이브러리에서 삭제할까요?') ?? '선택한 항목 {0}개를 이 브라우저의 라이브러리에서 삭제할까요?').replace('{0}', ids.length))) return false;
     await transaction(['items','blobs'], 'readwrite', tx => Promise.all(ids.flatMap(id =>
       ['items','blobs'].map(store => requestResult(tx.objectStore(store).delete(id)))
     )));
@@ -394,7 +395,8 @@ export function createLibrary({open, program = 'shell'} = {}) {
     async reveal(id) {
       const item = await get(id);
       const description = document.createElement('p');
-      description.textContent = item.file + ' · ' + item.mime + ' · ' + item.size.toLocaleString('ko-KR') + ' 바이트';
+      description.setAttribute('translate', 'no');
+      description.textContent = item.file + ' · ' + item.mime + ' · ' + item.size.toLocaleString() + ' bytes';
       itemDialog('라이브러리 파일 정보', [description, downloadLink(item, urls.get(item.id))]);
       return item;
     },

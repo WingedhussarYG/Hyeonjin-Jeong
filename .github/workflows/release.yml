@@ -1,11 +1,11 @@
 # Builds every Lucid Studio package from this branch, publishes the GitHub release and
 # puts the web edition on the default branch (served by GitHub Pages).
-# Runs when the version file or this workflow changes on the source branch, or on request.
+# Runs when the version file, the release notes or this workflow change on the source branch, or on request.
 name: Release Lucid Studio
 on:
   push:
     branches: [lucid-studio]
-    paths: ['desktop/package.json', '.github/workflows/release.yml']
+    paths: ['desktop/package.json', 'RELEASE-NOTES.md', '.github/workflows/release.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -29,6 +29,7 @@ jobs:
           node scripts/test-pdf-tools.mjs
           node scripts/test-pdf-reader.mjs
           node scripts/test-cut-model.mjs
+          python3 scripts/check-launcher-languages.py
       - name: Build desktop packages, source archive and web edition
         run: |
           python3 scripts/build.py all --out dist

@@ -108,10 +108,11 @@ async function openFiles(files) {
   const body = document.createElement('div');
   body.className = 'modal-body';
   const name = document.createElement('p');
+  name.setAttribute('translate', 'no');
   name.textContent = file.name;
   const launch = document.createElement('button');
   launch.className = 'btn primary';
-  launch.textContent = program.name + '에서 열기';
+  launch.textContent = (window.LucidLocale?.t('{0}에서 열기') ?? '{0}에서 열기').replace('{0}', program.name);
   launch.onclick = () => { openProgram(program.id, {libraryIds:[item.id]}); dialog.close(); };
   const close = document.createElement('button');
   close.className = 'btn';
