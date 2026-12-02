@@ -1,0 +1,18 @@
+{
+  "name": "lucid-studio-source",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "build": "python3 scripts/build.py all",
+    "build:web": "python3 scripts/build.py web",
+    "build:app": "python3 scripts/build.py app",
+    "preview": "node scripts/preview.mjs",
+    "test:pdf": "node scripts/test-pdf-reader.mjs"
+  },
+  "dependencies": {
+    "mupdf": "1.28.1",
+    "tesseract.js": "7.0.0"
+  }
+}
