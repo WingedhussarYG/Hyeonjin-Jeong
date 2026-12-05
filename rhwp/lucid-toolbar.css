@@ -1,0 +1,19 @@
+/* Lucid Writer toolbar: classes for buttons drawn by scripts/make-writer-toolbar.py (generated). */
+.icon-numbering{background-position:-0px -1000px}
+.icon-bullets{background-position:-40px -1000px}
+.icon-level-up{background-position:-80px -1000px}
+.icon-level-down{background-position:-120px -1000px}
+.icon-rotate-ccw{background-position:-160px -1000px}
+.icon-rotate-cw{background-position:-200px -1000px}
+.icon-flip-h{background-position:-240px -1000px}
+.icon-flip-v{background-position:-280px -1000px}
+.icon-history{background-position:-320px -1000px}
+.icon-compare{background-position:-360px -1000px}
+.icon-prev{background-position:-400px -1000px}
+.icon-next{background-position:-440px -1000px}
+.icon-close{background-position:-480px -1000px}
+.icon-page-number{background-position:-520px -1000px}
+.icon-total-pages{background-position:-560px -1000px}
+.icon-file-name{background-position:-600px -1000px}
+.tb-note-close .tb-sprite{width:18px;height:18px}
+.tb-label[data-lucid-joined]{white-space:normal;max-width:96px}

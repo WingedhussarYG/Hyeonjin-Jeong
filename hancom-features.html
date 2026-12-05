@@ -1,0 +1,26 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>한글 기능 반영 범위 · Lucid Writer 0.4.1</title>
+<style>@font-face{font-family:Lucid;src:url('./rhwp/fonts/Pretendard-Regular.woff2')}*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#222b38;font:16px/1.7 Lucid,sans-serif}main{max-width:1060px;margin:auto;padding:44px 24px}a{color:#9b431e}h1{font-size:34px;line-height:1.3}h2{font-size:22px;margin-top:36px}.tag{font-size:12px;letter-spacing:.08em;color:#aa4a25}.note{padding:18px;background:#fff5e7;border-left:4px solid #c76e36;border-radius:4px}table{border-collapse:collapse;background:white;width:100%;font-size:14px}td,th{text-align:left;padding:13px 16px;border-bottom:1px solid #e4e6eb;vertical-align:top}th{background:#242d3a;color:white}td:first-child{width:23%;font-weight:bold}td:nth-child(2){width:34%}ul{padding-left:22px}.muted{color:#697384;font-size:14px}.table{overflow:auto}</style>
+<main><a href="./">← 루시드 오피스</a><p class="tag">WRITER · 0.4.1 · 2026-10-14</p><h1>메모와 한글 편집 도구</h1><p>본문에 연결된 메모를 작성하고 수정·삭제할 수 있습니다. 한컴 공식 도움말의 메모·입력·검토 기능을 기준으로 구성했습니다. 한컴오피스 전체 기능을 동일하게 구현한 버전은 아닙니다.</p>
+<div class="note"><strong>한글 문서의 메모는 HWPX로 저장하세요.</strong> 현재 엔진의 구형 HWP 저장에서 메모 손실이 확인되어, 메모가 있는 문서의 HWP 저장을 차단합니다. HWPX는 본문·메모 내용·작성자·연결 본문을 재열기 검사합니다.</div>
+<h2>메모 사용</h2><ol><li>본문이나 표 안에서 글자를 선택합니다. 커서만 놓으면 현재 단어에 연결합니다.</li><li>상단 <strong>메모 → ＋ 새 메모</strong>를 누릅니다. HWP 편집 화면에서는 Ctrl/⌘+Alt+M도 사용할 수 있습니다.</li><li>작성자와 내용을 입력합니다. 오른쪽 목록의 <strong>편집·삭제</strong>로 관리하고, 연결 본문을 누르면 해당 위치로 이동합니다.</li><li><strong>사본 저장</strong>을 누릅니다. 목록 받기는 검토용 TXT이며 문서 저장과 별개입니다.</li></ol>
+<h2>이번에 추가한 기능</h2><div class="table"><table><thead><tr><th>기능</th><th>사용 위치</th><th>확인 범위</th></tr></thead><tbody>
+<tr><td>HWPX 메모</td><td>메모 → 새 메모·편집·삭제</td><td>본문·일반 표 셀, 여러 줄 메모, 작성자·시각, HWPX 재열기 검사. 본문·메모 편집을 섞은 실행 취소·다시 실행 확인.</td></tr>
+<tr><td>Word 문서 메모</td><td>DOCX·ODT 문서 → 메모</td><td>메모 삽입·편집·삭제·본문 연결 및 실행 취소. DOCX·ODT·DOC 재열기에서 내용·작성자·본문 연결 확인. 한글 작성자가 손상되는 RTF는 저장 차단.</td></tr>
+<tr><td>메모 내용 보기</td><td>오른쪽 메모 목록</td><td>작성자·시각·내용·연결 본문. 메모 버튼과 닫기 버튼으로 표시 전환.</td></tr>
+<tr><td>이전·다음 메모</td><td>메모 목록의 ↑·↓</td><td>목록과 연결 본문으로 이동. 검색 결과 안에서 순환.</td></tr>
+<tr><td>메모 검색·전체 삭제</td><td>메모 검색·모두 지우기</td><td>내용·작성자·연결 본문 검색. 전체 삭제는 개수를 확인한 후 수행.</td></tr>
+<tr><td>메모 목록 내보내기</td><td>메모 → 목록 받기</td><td>본문 인용·작성자·시각·메모 내용을 TXT로 받기.</td></tr>
+<tr><td>상용구</td><td>한글 편집 도구 → 상용구</td><td>문자열 등록·수정·삭제·삽입. JSON 내보내기·불러오기. 기기에 저장하며 최대 100개·총 10만 자.</td></tr>
+<tr><td>날짜·시간</td><td>한글 편집 도구 → 날짜·시간 넣기</td><td>기기 시각으로 날짜·시간·요일 형식 선택. 고정 문자열로 삽입.</td></tr>
+<tr><td>파일 이름</td><td>한글 편집 도구 → 파일 이름 넣기</td><td>현재 문서 이름을 커서 위치에 고정 문자열로 삽입.</td></tr>
+</tbody></table></div>
+<h2>한곳에 모은 기존 편집 기능</h2><p class="muted">아래 기능은 기존 문서 엔진의 편집 명령을 연결했습니다. 명령 존재 확인은 모든 조합의 화면·저장 호환성 검증과 다릅니다.</p><div class="table"><table><thead><tr><th>범주</th><th>제공 기능</th><th>범위</th></tr></thead><tbody>
+<tr><td>입력</td><td>문자표, 책갈피, 하이퍼링크, 각주·미주, 표, 수식, 글상자, 누름틀</td><td>HWP/HWPX 엔진 명령 연결. Word 문서에는 해당 엔진이 지원하는 도구만 표시.</td></tr>
+<tr><td>서식</td><td>글자 모양, 문단 모양, 스타일, 문단 번호, 글머리표</td><td>HWP 글자 모양 17pt 입력·저장 재검증. 다른 도구의 복잡한 조합은 미검증.</td></tr>
+<tr><td>쪽</td><td>머리말·꼬리말, 쪽 나누기, 다단 설정, 쪽 테두리·배경</td><td>형식별 기본 엔진 도구. 한컴 고유의 모든 쪽 조합과 동일하지 않음.</td></tr>
+<tr><td>보기·검토</td><td>문단·조판 부호, 찾기·바꾸기, 문서 비교, 편집 이력</td><td>HWP 엔진 기능 연결. Word 변경 추적은 기존 검토 메뉴에서 사용.</td></tr>
+<tr><td>기존 확장 기능</td><td>CCL·공공누리, 글맵시, 문서 정보, 원고지, 암호 저장, PDF 주석</td><td>이전 버전의 지원 범위를 유지. <a href="./audit.html">전체 재검수표</a> 참고.</td></tr>
+</tbody></table></div>
+<h2>아직 같은 수준으로 지원하지 않는 항목</h2><ul><li>구형 HWP 파일로 메모 저장, 한컴과 동일한 메모 상자 스타일·안내선·인쇄 배치·댓글 스레드.</li><li>HWP 변경 내용 추적·검토자별 적용/거절, 한컴 사전·번역·한국어 전문 교정.</li><li>머리말·각주·글상자·그림 개체에 새 메모 삽입, 여러 표 셀을 가로지르는 메모. 기존 복잡한 메모는 편집·표시에 제한이 있을 수 있습니다.</li><li>서식·개체를 포함한 한컴 상용구 파일, 자동 갱신 날짜 코드, 고급 한자 사전·배포용 DRM·전자서명.</li><li>실제 한컴오피스와의 화면 대조, Windows/macOS 실기기 테스트, 운영 웹브라우저의 직접 조작 검사.</li></ul>
+<p class="muted">이번 실행 검사는 Linux의 실제 Electron·HWP WASM·ZetaOffice 엔진으로 수행했습니다. Mac 배포판은 무결성 서명이며 Apple 공증은 포함되지 않습니다.</p>
+<h2>참고한 공식 도움말</h2><ul><li><a href="https://help.hancom.com/hoffice130/ko-KR/Hwp/insert/memo/memo.htm" target="_blank" rel="noopener">한컴 한글 메모</a></li><li><a href="https://help.hancom.com/hoffice/multi/ko_kr/hwp/view/memo/memo%28view%29.htm" target="_blank" rel="noopener">메모 내용 보기·편집·삭제</a></li><li><a href="https://help.hancom.com/hoffice/multi/ko_kr/hwp/menu/insert.htm" target="_blank" rel="noopener">입력 메뉴</a></li><li><a href="https://help.hancom.com/hoffice/multi/ko_kr/hwp/view/toolbar/menu_review.htm" target="_blank" rel="noopener">검토 탭</a></li></ul><p class="muted">Lucid Writer는 한컴과 제휴·승인 관계가 없는 독립 프로그램입니다.</p></main></html>

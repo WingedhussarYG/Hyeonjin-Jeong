@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head><link rel="stylesheet" href="__studio/locale.css"><script src="__studio/locale.js"></script>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>루시드 오피스 · Lucid Office</title>
+  <meta name="description" content="문서·스프레드시트·프레젠테이션·PDF를 웹과 Mac·Windows·Linux에서 편집하는 루시드 오피스.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f27349'/%3E%3Cpath d='m6 8 4 17h4l2-9 2 9h4l4-17h-4l-2 11-2-11h-4l-2 11L10 8z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./office-app.css">
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="./" aria-label="루시드 스튜디오 홈"><span class="brand-mark">L</span><span>Lucid <strong id="program-name">Office</strong><small id="program-description">독립 편집 창</small></span></a>
+    <div class="document-heading"><span id="document-name">빈 문서.hwpx</span><span class="version">PREVIEW 0.5.1</span></div>
+    <nav aria-label="문서 작업"><button id="open-file">문서 열기</button><button id="save-file" class="primary">사본 저장</button><button id="help-button" aria-label="호환성 및 도움말">도움말</button></nav>
+  </header>
+  <div class="workbar"><div><button data-launch="writer">Writer ↗</button><button data-launch="calc">Calc ↗</button><button data-launch="impress">Impress ↗</button><button id="new-file">＋ 새 문서</button><span class="divider"></span><button id="original-file" disabled>원본 받기</button><button id="check-file">호환성 확인</button></div><div><button id="cloud-workspace">클라우드 · 1GiB</button><span id="save-status" role="status">편집기 준비 중</span><button id="recovery-button">HWP 복구본</button></div></div>
+  <main id="editor" aria-label="한글 문서 편집기"><div class="loading" id="loading"><span class="spinner"></span><h1>문서를 준비하고 있습니다</h1><p>HWP · HWPX</p><p id="load-message">처음 실행할 때 편집기를 불러옵니다.</p></div></main>
+  <footer><span>편집은 이 기기에서 · 클라우드 저장은 선택 시에만</span><span id="engine-status">문서 엔진 연결 중</span><button id="licenses-button">오픈소스 고지</button></footer>
+  <input id="file-input" type="file" accept=".hwp,.hwpx,.hml,.txt,.rtf,.odt,.ott,.doc,.docx,.docm,.dot,.dotx,.dotm,.html,.htm,.fodt,.xml,.wps,.wpd,.abw,.sxw,.stw,.uot,.pdf,.xlsx,.xls,.xlsm,.xlsb,.xltx,.xltm,.xlt,.ods,.ots,.fods,.csv,.tsv,.pptx,.ppt,.pptm,.potx,.potm,.pot,.ppsx,.pps,.ppsm,.odp,.otp,.fodp,.pages,.numbers,.key" hidden>
+  <dialog id="modal"><div class="modal-heading"><h2 id="modal-title"></h2><button id="close-modal" aria-label="닫기">✕</button></div><div id="modal-content"></div></dialog>
+  <div id="toast" role="status" hidden></div>
+  <script type="module" src="./app.js"></script>
+<script type="module" src="./studio-entry.js"></script></body>
+</html>

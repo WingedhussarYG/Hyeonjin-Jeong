@@ -1,0 +1,60 @@
+{
+ "version": "1.2.0",
+ "page": "https://github.com/WingedhussarYG/Hyeonjin-Jeong/releases/tag/lucid-studio-1.2.0",
+ "desktop": [
+  {
+   "os": "windows",
+   "platform": "win32-x64",
+   "label": "Windows x64",
+   "note": "Windows 10 이상 · 64비트",
+   "name": "Lucid-Studio-1.2.0-Windows-x64.zip",
+   "url": "https://github.com/WingedhussarYG/Hyeonjin-Jeong/releases/download/lucid-studio-1.2.0/Lucid-Studio-1.2.0-Windows-x64.zip",
+   "size": 356361355,
+   "sha256": "6b86456d61a1fee86bd9ba373ac990a130afc5371d17cb83a7f153b505f7f66a"
+  },
+  {
+   "os": "macos",
+   "platform": "darwin-arm64",
+   "label": "macOS Apple Silicon",
+   "note": "macOS 13 이상 · M 시리즈",
+   "name": "Lucid-Studio-1.2.0-macOS-arm64.zip",
+   "url": "https://github.com/WingedhussarYG/Hyeonjin-Jeong/releases/download/lucid-studio-1.2.0/Lucid-Studio-1.2.0-macOS-arm64.zip",
+   "size": 296241508,
+   "sha256": "f25ba5f99798000345349f209490ace7aadc827d537cd432ac2508a39724cf0b"
+  },
+  {
+   "os": "macos",
+   "platform": "darwin-x64",
+   "label": "macOS Intel",
+   "note": "macOS 13 이상 · Intel",
+   "name": "Lucid-Studio-1.2.0-macOS-x64.zip",
+   "url": "https://github.com/WingedhussarYG/Hyeonjin-Jeong/releases/download/lucid-studio-1.2.0/Lucid-Studio-1.2.0-macOS-x64.zip",
+   "size": 315424734,
+   "sha256": "0715088fce1d6ab2137aedbee73ef5eb92752be7c878b386d7df34ed832040a9"
+  },
+  {
+   "os": "linux",
+   "platform": "linux-x64",
+   "label": "Linux x64",
+   "note": "glibc · Intel/AMD 64비트",
+   "name": "Lucid-Studio-1.2.0-Linux-x64.zip",
+   "url": "https://github.com/WingedhussarYG/Hyeonjin-Jeong/releases/download/lucid-studio-1.2.0/Lucid-Studio-1.2.0-Linux-x64.zip",
+   "size": 327240340,
+   "sha256": "b2192af8729b47efd32736bf37a9a7dc1b9e12614f8836466783497d8c6068e6"
+  },
+  {
+   "os": "linux",
+   "platform": "linux-arm64",
+   "label": "Linux ARM64",
+   "note": "glibc · ARM 64비트",
+   "name": "Lucid-Studio-1.2.0-Linux-arm64.zip",
+   "url": "https://github.com/WingedhussarYG/Hyeonjin-Jeong/releases/download/lucid-studio-1.2.0/Lucid-Studio-1.2.0-Linux-arm64.zip",
+   "size": 321259218,
+   "sha256": "4b1702913e9a6a3775055424fd19fcb40cbea13a0813eed64052d138c39cc2f8"
+  }
+ ],
+ "source": {
+  "name": "Lucid-Studio-1.2.0-Source.zip",
+  "url": "https://github.com/WingedhussarYG/Hyeonjin-Jeong/releases/download/lucid-studio-1.2.0/Lucid-Studio-1.2.0-Source.zip"
+ }
+}

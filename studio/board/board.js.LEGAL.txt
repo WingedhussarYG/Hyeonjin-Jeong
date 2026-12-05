@@ -1,0 +1,12 @@
+Lucid Board (board.js) - licence information for third-party code in this file
+==============================================================
+
+Lucid Board (board.js) is distributed with Lucid Studio under AGPL-3.0-or-later (see licenses/AGPL-3.0.txt). The bundle also
+contains the third-party code listed below, each under its own licence. Their copyright notices and licence texts follow.
+
+===== Mediabunny 1.62.1 - MPL-2.0 =====
+
+Mediabunny 1.62.1 - Copyright (c) Vanilagy and contributors
+Licence: Mozilla Public License 2.0 (full text: licenses/mediabunny-LICENSE.txt, or https://mozilla.org/MPL/2.0/).
+It is included unmodified. Its Source Code Form is available at
+  https://github.com/Vanilagy/mediabunny/tree/v1.62.1  (npm: mediabunny@1.62.1)
