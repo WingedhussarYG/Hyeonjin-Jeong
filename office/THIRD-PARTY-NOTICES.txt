@@ -1,20 +1,36 @@
-Lucid Writer 0.2.0
+Lucid Studio — Office programs (Writer, Calc, Impress): licences and notices
 
-This independent application integrates rhwp 0.8.7, copyright (c) 2025-2026 Edward Kim, under the MIT License. The complete rhwp MIT license is in RHWP-LICENSE.txt. Upstream: https://github.com/edwardkim/rhwp
-The original engine is integrated as self-hosted browser assets. Lucid additions include its application shell, checked export adapter, local recovery, original-file retention, and desktop packaging. It is not affiliated with, sponsored by, or endorsed by Hancom Inc.
+The complete list for all Lucid Studio programs is licenses/THIRD-PARTY-NOTICES.md
+(web edition: /studio/licenses/THIRD-PARTY-NOTICES.md; desktop: resources/app/licenses/).
 
-Electron 44.7.0 is distributed with desktop packages. Electron's LICENSE and LICENSES.chromium.html are included with the platform runtime.
+Application code
+  The Writer, Calc and Impress application code (HTML, CSS and JavaScript in this folder, including the Writer toolbar
+  icons in rhwp/images/lucid-toolbar*.svg) is licensed under the GNU Affero General Public License, version 3 or later.
+  Full text: AGPL-3.0.txt. Corresponding source: Lucid-Studio-<version>-Source.zip on
+  https://github.com/WingedhussarYG/Hyeonjin-Jeong/releases . Rebuild instructions: sources/README.txt.
 
-Bundled fonts and their authoritative upstream inventory: rhwp/fonts/FONTS.md.
-Font license texts are included under rhwp/fonts/licenses/ and rhwp/fonts/SourceHanSerifK-OFL.txt. Proprietary Hancom and Microsoft fonts are not bundled. External web-font downloads are disabled in this distribution.
+rhwp 0.8.7 (HWP/HWPX engine)
+  Copyright (c) 2025-2026 Edward Kim, MIT License. Full text: RHWP-LICENSE.txt; its dependencies: RHWP-THIRD-PARTY-LICENSES.md.
+  Upstream: https://github.com/edwardkim/rhwp/tree/v0.8.7 . The engine is integrated as self-hosted browser assets; Lucid
+  Studio adapts the page shell and draws its own toolbar icons. Not affiliated with, sponsored by, or endorsed by Hancom Inc.
+  본 제품은 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발한 rhwp를 사용합니다.
 
-Hancom, Hangul, HWP, and HWPX are marks of their respective owners.
-본 제품은 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발한 rhwp를 사용합니다.
+MuPDF 1.28.1 (PDF engine, vendor/mupdf)
+  Copyright Artifex Software, Inc. AGPL-3.0-or-later, included unmodified. Full text: vendor/mupdf/LICENSE.
+  Complete corresponding source: release asset Third-Party-Source-MuPDF-1.28.1.tar.gz (identical to
+  https://mupdf.com/downloads/archive/mupdf-1.28.1-source.tar.gz; SHA-256 in sources/mupdf-source.sha256).
 
-Lucid Writer application additions, including the PDF integration: AGPL-3.0-or-later. Full license: AGPL-3.0.txt. Preferred source and build instructions: sources/README.txt and sources/Lucid-Writer-0.2.0-source.zip.
-MuPDF 1.28.1, Copyright Artifex Software, Inc.: AGPL-3.0-or-later. Complete corresponding source: sources/mupdf-1.28.1-source.tar.gz.
-LibreOffice/ZetaOffice: MPL-2.0 / LGPLv3+; Qt LGPLv3 components. Source locations and exact runtime build ID are in sources/README.txt; license copies in office/licenses/.
+LibreOffice / ZetaOffice WASM engine (office/runtime and ../engine)
+  MPL-2.0 / LGPL-3.0-or-later; Qt components LGPL-3.0. Licence texts: office/licenses/. Included unmodified and replaceable.
+  Source locations and the exact build ID: sources/README.txt.
+
 ZetaJS: MIT, office/ZETAJS-LICENSE.txt.
-Tesseract.js 7.0.0, Tesseract WASM core, Korean and English tessdata_fast models: Apache-2.0. Notices under vendor/tesseract/.
-NanumGothic and NanumMyeongjo TTF files were decoded from the existing OFL font distributions without design changes.
-Microsoft, Word, Hancom, ezPDF, LibreOffice and ZetaOffice are marks of their respective owners; this app is independent and does not claim their certification.
+Tesseract.js 7.0.0, tesseract.js-core and tessdata_fast Korean/English models: Apache-2.0, vendor/tesseract/LICENSE.md.
+Fonts: SIL Open Font License 1.1 and GUST Font License; inventory in rhwp/fonts/FONTS.md, licence texts in rhwp/fonts/licenses/
+  and rhwp/fonts/SourceHanSerifK-OFL.txt. Nanum TTF files in fonts/ were decoded from the OFL WOFF2 files without design changes.
+  Proprietary Hancom and Microsoft fonts are not distributed. External web-font downloads are disabled.
+Electron 44.9.3 (desktop packages only): MIT; LICENSE and LICENSES.chromium.html are next to the executable.
+
+Hancom, Hangul, HWP and HWPX are marks of Hancom Inc. Microsoft, Word, Excel and PowerPoint are trademarks of Microsoft.
+LibreOffice is a trademark of The Document Foundation; ZetaOffice is a mark of allotropia software GmbH. ezPDF is a mark of
+its owner. This application is independent and does not claim their certification.

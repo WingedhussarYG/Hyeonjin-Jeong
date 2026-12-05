@@ -42,7 +42,7 @@ jobs:
           VERSION=$(node -p "require('./desktop/package.json').version")
           TAG="lucid-studio-$VERSION"
           gh release delete "$TAG" --yes --cleanup-tag || true
-          gh release create "$TAG" dist/Lucid-Studio-*.zip dist/SHA256SUMS.txt \
+          gh release create "$TAG" dist/Lucid-Studio-*.zip dist/Third-Party-Source-* dist/SHA256SUMS.txt \
             --target "$GITHUB_SHA" --title "Lucid Studio $VERSION" --notes-file RELEASE-NOTES.md
       - name: Put the web edition on the default branch
         env:

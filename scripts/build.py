@@ -56,6 +56,11 @@ INPUTS = {
     'static-ffmpeg-darwin-x64.gz': (_M + 'ffmpeg-darwin-x64.gz', '929b375c1182d956c51f7ac25e0b2b0411fb01f6f407aa15c9758efeb4242106'),
     'static-ffprobe-darwin-x64.gz': (_M + 'ffprobe-darwin-x64.gz', 'd4da574d6e2e197bd259b47d69cf262df9e312af24ad960444f6d806d3d4c186'),
     'static-darwin-x64.LICENSE': (_M + 'darwin-x64.LICENSE', '2e1d16c72fd74e12063776371da757322f8b77589386532f4fd8634bde7de1af'),
+    # Complete source of the copyleft components shipped as binaries; published next to the packages.
+    'ffmpeg-6.1.1.tar.xz': ('https://ffmpeg.org/releases/ffmpeg-6.1.1.tar.xz',
+                            '8684f4b00f94b85461884c3719382f1261f0d9eb3d59640a1f4ac0873616f968'),
+    'mupdf-1.28.1-source.tar.gz': ('https://mupdf.com/downloads/archive/mupdf-1.28.1-source.tar.gz',
+                                   'dc94c60b2537e2ac9a2d379dd3801545f84a3a302d15c9da358362a1270707c3'),
     'rcodesign.tar.gz': ('https://github.com/indygreg/apple-platform-rs/releases/download/apple-codesign%2F0.29.0/'
                          'apple-codesign-0.29.0-x86_64-unknown-linux-musl.tar.gz',
                          'dbe85cedd8ee4217b64e9a0e4c2aef92ab8bcaaa41f20bde99781ff02e600002'),
@@ -66,6 +71,11 @@ PLATFORMS = {
     'darwin-x64': dict(os='macos', label='macOS Intel', file='macOS-x64', note='macOS 13 이상 · Intel'),
     'linux-x64': dict(os='linux', label='Linux x64', file='Linux-x64', note='glibc · Intel/AMD 64비트'),
     'linux-arm64': dict(os='linux', label='Linux ARM64', file='Linux-arm64', note='glibc · ARM 64비트'),
+}
+# Release assets that carry third-party source (GPL/AGPL corresponding source). File name in the release -> cache name.
+THIRD_PARTY_SOURCES = {
+    'Third-Party-Source-FFmpeg-6.1.1.tar.xz': 'ffmpeg-6.1.1.tar.xz',
+    'Third-Party-Source-MuPDF-1.28.1.tar.gz': 'mupdf-1.28.1-source.tar.gz',
 }
 PROGRAM_FOLDERS = ('pixel', 'vector', 'press', 'cut', 'stage', 'board')
 UI_FONTS = {'font-ui-400.woff2': 'Pretendard-Regular.woff2', 'font-ui-500.woff2': 'Pretendard-Medium.woff2',
@@ -197,6 +207,11 @@ def licenses(dest):
     copy_tree(ROOT / 'licenses', dest)
     shutil.copyfile(ROOT / 'LICENSE', dest / 'AGPL-3.0.txt')
     copy_tree(ROOT / 'office/rhwp/fonts/licenses', dest / 'fonts')
+    shutil.copyfile(ROOT / 'office/rhwp/fonts/SourceHanSerifK-OFL.txt', dest / 'fonts/SourceHanSerifK-OFL.txt')
+    shutil.copyfile(ROOT / 'office/vendor/mupdf/LICENSE', dest / 'MuPDF-AGPL-3.0.txt')
+    shutil.copyfile(ROOT / 'office/vendor/tesseract/LICENSE.md', dest / 'Tesseract.js-LICENSE.md')
+    for name in ('MPL-2.0.txt', 'LGPL-3.0.txt', 'Qt-LGPL-3.0.txt'):
+        shutil.copyfile(ROOT / 'office/office/licenses' / name, dest / ('LibreOffice-' + name))
 
 
 # ---- web edition --------------------------------------------------------------------------------
@@ -332,8 +347,7 @@ def ffmpeg_for(platform, vendor, cache):
                 shutil.copyfileobj(packed, output)
             (vendor / tool).chmod(0o755)
         shutil.copyfile(fetch(f'static-darwin-{arch}.LICENSE', cache), vendor / 'LICENSE.txt')
-        (vendor / 'SOURCE.txt').write_text('FFmpeg 6.1.1 static build from https://github.com/eugeneware/ffmpeg-static (tag b6.1.1).\n'
-                                           'GPL-3.0-or-later; source: https://ffmpeg.org/releases/ffmpeg-6.1.1.tar.xz\n')
+        (vendor / 'SOURCE.txt').write_text(MAC_FFMPEG_SOURCE.format(repository=REPOSITORY, tag=RELEASE_TAG))
         return
     if platform == 'win32-x64':
         with zipfile.ZipFile(fetch(f'{FFMPEG_BUILD}-win64-lgpl-shared-8.1.zip', cache)) as archive:
@@ -361,10 +375,25 @@ def ffmpeg_for(platform, vendor, cache):
                 elif len(parts) == 2 and parts[1] == 'LICENSE.txt':
                     (vendor / 'LICENSE.txt').write_bytes(archive.extractfile(member).read())
     (vendor / 'SOURCE.txt').write_text(f'FFmpeg LGPL shared build {FFMPEG_BUILD} from https://github.com/BtbN/FFmpeg-Builds ({FFMPEG_TAG}).\n'
-                                       'LGPL-2.1-or-later; source: https://github.com/FFmpeg/FFmpeg (release/8.1). The libraries are separate\n'
-                                       'files and can be replaced with another build of the same version.\n')
+                                       'Licence: LGPL-3.0-or-later (built with --enable-version3; the full text is LICENSE.txt in this folder).\n'
+                                       'No GPL or non-free parts are enabled. Source: https://github.com/FFmpeg/FFmpeg (release/8.1, revision\n'
+                                       f'{FFMPEG_BUILD.split("-g")[-1]}) and the build scripts at https://github.com/BtbN/FFmpeg-Builds/tree/{FFMPEG_TAG}.\n'
+                                       'The libraries are separate files and can be replaced with another build of the same version.\n')
 
 
+MAC_FFMPEG_SOURCE = """FFmpeg 6.1.1 (macOS) - static ffmpeg and ffprobe executables from https://github.com/eugeneware/ffmpeg-static (tag b6.1.1).
+Licence: GPL-3.0-or-later (full text: LICENSE.txt in this folder). They run as separate programs; Lucid Studio starts them as
+child processes and does not link to them.
+
+Corresponding source: the complete FFmpeg 6.1.1 source is published next to this package as
+  {repository}/releases/download/{tag}/Third-Party-Source-FFmpeg-6.1.1.tar.xz
+(identical to https://ffmpeg.org/releases/ffmpeg-6.1.1.tar.xz, SHA-256 8684f4b00f94b85461884c3719382f1261f0d9eb3d59640a1f4ac0873616f968).
+The configuration used for these executables is printed by "ffmpeg -buildconf".
+
+Written offer: for at least three years after this release, anyone may request a copy of the corresponding source
+(including the build configuration) on a physical medium for no more than the cost of distribution, by opening an issue at
+  {repository}/issues
+"""
 README_TEXT = """Lucid Studio {version} ({label})
 ====================================
 
@@ -504,8 +533,16 @@ def build_source(out):
     return archive
 
 
+def third_party_sources(out, cache):
+    """Copy the pinned FFmpeg and MuPDF source archives into the release folder."""
+    for release_name, cache_name in THIRD_PARTY_SOURCES.items():
+        shutil.copyfile(fetch(cache_name, cache), out / release_name)
+        print('third-party source:', release_name)
+
+
 def checksums(out):
-    lines = [f'{sha256(item)}  {item.name}\n' for item in sorted(out.glob('Lucid-Studio-*.zip'))]
+    files = sorted(out.glob('Lucid-Studio-*.zip')) + sorted(out.glob('Third-Party-Source-*'))
+    lines = [f'{sha256(item)}  {item.name}\n' for item in files]
     (out / 'SHA256SUMS.txt').write_text(''.join(lines))
     print(''.join(lines), end='')
 
@@ -530,6 +567,8 @@ def main():
         build_web(out)
     if options.target == 'pages':
         build_pages(out)
+    if options.target == 'all':
+        third_party_sources(out, options.cache.resolve())
     if options.target in ('desktop', 'all'):
         checksums(out)
 

@@ -66,9 +66,25 @@
     }
     attributeOrigins.set(el,mem);
   }
+  // A label split with <br> (e.g. "오려<br>두기") is translated as one phrase ("오려두기"); its line pieces
+  // alone are often other words. The translation goes in the first piece and data-lucid-joined hides the breaks.
+  function groupText(el) {
+    const nodes=[...el.childNodes].filter(n=>n.nodeType===3);
+    const sources=nodes.map(n=>{const old=textOrigins.get(n);return old && old.output===n.data?old.source:n.data;});
+    const parts=sources.map(clean).filter(Boolean);
+    let result;
+    for(const joined of new Set([parts.join(''),parts.join(' ')])){const t=translate(joined);if(t!==joined){result=t;break;}}
+    nodes.forEach((n,i)=>{
+      const output=result===undefined?translate(sources[i]):(i===0?result:'');
+      if(output!==n.data)n.data=output;
+      textOrigins.set(n,{source:sources[i],output});
+    });
+    if(result===undefined)el.removeAttribute('data-lucid-joined');else el.setAttribute('data-lucid-joined','');
+  }
   function nodeText(node) {
     const el=node.parentElement;
     if(!el || el.closest(excluded))return;
+    if(el.querySelector(':scope > br')){groupText(el);return;}
     const v=node.data,old=textOrigins.get(node),source=old && old.output===v?old.source:v;
     if(!source.trim())return;
     const output=translate(source);

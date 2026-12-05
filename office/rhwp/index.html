@@ -15,7 +15,8 @@
   <title>rhwp-studio</title>
   <script type="module" crossorigin src="./assets/index-zNX2Cct6.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-CJqHfaJX.css">
-<link rel="stylesheet" href="./lucid-theme.css"></head>
+<link rel="stylesheet" href="./lucid-theme.css">
+<link rel="stylesheet" href="./lucid-toolbar.css"></head>
 <body>
   <div id="studio-root">
     <header id="studio-header">
@@ -444,10 +445,10 @@
       </div>
       <span class="tb-sep"></span>
       <div class="tb-group">
-        <button class="tb-btn" id="tb-numbering" data-cmd="format:toggle-numbering" title="문단 번호" data-i18n-title="command.format.toggleNumbering.tooltip"><span class="tb-icon-text">1.</span><span class="tb-label" data-i18n-lines="command.format.toggleNumbering.toolbarLabel">문단<br/>번호</span></button>
-        <button class="tb-btn" id="tb-bullet" title="글머리표" data-i18n-title="ui.tbBullet.tooltip"><span class="tb-icon-text">●</span><span class="tb-label" data-i18n-lines="ui.tbBullet.toolbarLabel">글머리<br/>표</span></button>
-        <button class="tb-btn" id="tb-level-up" data-cmd="format:level-increase" title="한 수준 증가" data-i18n-title="command.format.levelIncrease.tooltip"><span class="tb-icon-text">⇤</span><span class="tb-label" data-i18n="command.format.levelIncrease.toolbarLabel">수준▲</span></button>
-        <button class="tb-btn" id="tb-level-down" data-cmd="format:level-decrease" title="한 수준 감소" data-i18n-title="command.format.levelDecrease.tooltip"><span class="tb-icon-text">⇥</span><span class="tb-label" data-i18n="command.format.levelDecrease.toolbarLabel">수준▼</span></button>
+        <button class="tb-btn" id="tb-numbering" data-cmd="format:toggle-numbering" title="문단 번호" data-i18n-title="command.format.toggleNumbering.tooltip"><span class="tb-sprite icon-numbering"></span><span class="tb-label" data-i18n-lines="command.format.toggleNumbering.toolbarLabel">문단<br/>번호</span></button>
+        <button class="tb-btn" id="tb-bullet" title="글머리표" data-i18n-title="ui.tbBullet.tooltip"><span class="tb-sprite icon-bullets"></span><span class="tb-label" data-i18n-lines="ui.tbBullet.toolbarLabel">글머리<br/>표</span></button>
+        <button class="tb-btn" id="tb-level-up" data-cmd="format:level-increase" title="한 수준 증가" data-i18n-title="command.format.levelIncrease.tooltip"><span class="tb-sprite icon-level-up"></span><span class="tb-label" data-i18n="command.format.levelIncrease.toolbarLabel">수준▲</span></button>
+        <button class="tb-btn" id="tb-level-down" data-cmd="format:level-decrease" title="한 수준 감소" data-i18n-title="command.format.levelDecrease.tooltip"><span class="tb-sprite icon-level-down"></span><span class="tb-label" data-i18n="command.format.levelDecrease.toolbarLabel">수준▼</span></button>
       </div>
       <span class="tb-sep"></span>
       <div class="tb-group">
@@ -463,10 +464,10 @@
       </div>
       <span class="tb-sep"></span>
       <div class="tb-group tb-rotate-group" hidden>
-        <button class="tb-btn" data-cmd="insert:rotate-ccw" title="왼쪽 90° 회전" data-i18n-title="command.insert.rotateCcw.tooltip"><span class="tb-icon-text">&#x21B6;</span><span class="tb-label" data-i18n-lines="command.insert.rotateCcw.toolbarLabel">왼쪽<br/>회전</span></button>
-        <button class="tb-btn" data-cmd="insert:rotate-cw" title="오른쪽 90° 회전" data-i18n-title="command.insert.rotateCw.tooltip"><span class="tb-icon-text">&#x21B7;</span><span class="tb-label" data-i18n-lines="command.insert.rotateCw.toolbarLabel">오른쪽<br/>회전</span></button>
-        <button class="tb-btn" data-cmd="insert:flip-horz" title="좌우 대칭" data-i18n-title="command.insert.flipHorz.tooltip"><span class="tb-icon-text">&#x21C4;</span><span class="tb-label" data-i18n-lines="command.insert.flipHorz.toolbarLabel">좌우<br/>대칭</span></button>
-        <button class="tb-btn" data-cmd="insert:flip-vert" title="상하 대칭" data-i18n-title="command.insert.flipVert.tooltip"><span class="tb-icon-text">&#x21C5;</span><span class="tb-label" data-i18n-lines="command.insert.flipVert.toolbarLabel">상하<br/>대칭</span></button>
+        <button class="tb-btn" data-cmd="insert:rotate-ccw" title="왼쪽 90° 회전" data-i18n-title="command.insert.rotateCcw.tooltip"><span class="tb-sprite icon-rotate-ccw"></span><span class="tb-label" data-i18n-lines="command.insert.rotateCcw.toolbarLabel">왼쪽<br/>회전</span></button>
+        <button class="tb-btn" data-cmd="insert:rotate-cw" title="오른쪽 90° 회전" data-i18n-title="command.insert.rotateCw.tooltip"><span class="tb-sprite icon-rotate-cw"></span><span class="tb-label" data-i18n-lines="command.insert.rotateCw.toolbarLabel">오른쪽<br/>회전</span></button>
+        <button class="tb-btn" data-cmd="insert:flip-horz" title="좌우 대칭" data-i18n-title="command.insert.flipHorz.tooltip"><span class="tb-sprite icon-flip-h"></span><span class="tb-label" data-i18n-lines="command.insert.flipHorz.toolbarLabel">좌우<br/>대칭</span></button>
+        <button class="tb-btn" data-cmd="insert:flip-vert" title="상하 대칭" data-i18n-title="command.insert.flipVert.tooltip"><span class="tb-sprite icon-flip-v"></span><span class="tb-label" data-i18n-lines="command.insert.flipVert.toolbarLabel">상하<br/>대칭</span></button>
         <span class="tb-sep"></span>
       </div>
       <div class="tb-group">
@@ -487,23 +488,23 @@
             <button type="button" class="tb-split-item" role="menuitem" data-cmd="edit:goto" data-i18n="command.edit.goto.splitLabel">찾아가기(G) <span class="tb-split-shortcut">Alt+G</span></button>
           </div>
         </div>
-        <button class="tb-btn" data-cmd="edit:document-history" title="문서 이력 관리 (Ctrl+Shift+H)" data-i18n-title="command.edit.documentHistory.tooltip"><span class="tb-icon-text">⧉</span><span class="tb-label" data-i18n-lines="command.edit.documentHistory.toolbarLabel">이력<br/>관리</span></button>
-        <button class="tb-btn" data-cmd="edit:compare-documents" title="문서 비교 (Alt+Shift+V)" data-i18n-title="command.edit.compareDocuments.tooltip"><span class="tb-icon-text">≍</span><span class="tb-label" data-i18n-lines="command.edit.compareDocuments.toolbarLabel">문서<br/>비교</span></button>
+        <button class="tb-btn" data-cmd="edit:document-history" title="문서 이력 관리 (Ctrl+Shift+H)" data-i18n-title="command.edit.documentHistory.tooltip"><span class="tb-sprite icon-history"></span><span class="tb-label" data-i18n-lines="command.edit.documentHistory.toolbarLabel">이력<br/>관리</span></button>
+        <button class="tb-btn" data-cmd="edit:compare-documents" title="문서 비교 (Alt+Shift+V)" data-i18n-title="command.edit.compareDocuments.tooltip"><span class="tb-sprite icon-compare"></span><span class="tb-label" data-i18n-lines="command.edit.compareDocuments.toolbarLabel">문서<br/>비교</span></button>
       </div>
       <!-- 머리말/꼬리말 편집 모드 전용 도구상자 (숨김) -->
       <div class="tb-group tb-headerfooter-group" hidden>
         <span class="tb-hf-label" data-i18n="ui.iconToolbarViewport.toolbarLabel.xa76ec3">머리말</span>
         <span id="hf-edit-status-live" class="visually-hidden" aria-live="polite"></span>
         <span class="tb-sep"></span>
-        <button class="tb-btn" data-cmd="page:headerfooter-prev" title="이전" data-i18n-title="command.page.headerfooterPrev.tooltip"><span class="tb-icon-text">◀</span><span class="tb-label" data-i18n="command.page.headerfooterPrev.toolbarLabel">이전</span></button>
-        <button class="tb-btn" data-cmd="page:headerfooter-next" title="다음" data-i18n-title="command.page.headerfooterNext.tooltip"><span class="tb-icon-text">▶</span><span class="tb-label" data-i18n="command.page.headerfooterNext.toolbarLabel">다음</span></button>
+        <button class="tb-btn" data-cmd="page:headerfooter-prev" title="이전" data-i18n-title="command.page.headerfooterPrev.tooltip"><span class="tb-sprite icon-prev"></span><span class="tb-label" data-i18n="command.page.headerfooterPrev.toolbarLabel">이전</span></button>
+        <button class="tb-btn" data-cmd="page:headerfooter-next" title="다음" data-i18n-title="command.page.headerfooterNext.tooltip"><span class="tb-sprite icon-next"></span><span class="tb-label" data-i18n="command.page.headerfooterNext.toolbarLabel">다음</span></button>
         <span class="tb-sep"></span>
-        <button class="tb-btn" data-cmd="page:headerfooter-close" title="닫기" data-i18n-title="command.page.headerfooterClose.tooltip"><span class="tb-icon-text">✕</span><span class="tb-label" data-i18n="command.page.headerfooterClose.toolbarLabel">닫기</span></button>
-        <button class="tb-btn tb-hf-delete" data-cmd="page:headerfooter-delete" title="지우기" data-i18n-title="command.page.headerfooterDelete.tooltip"><span class="tb-icon-text">🗑</span><span class="tb-label" data-i18n="command.page.headerfooterDelete.toolbarLabel">지우기</span></button>
+        <button class="tb-btn" data-cmd="page:headerfooter-close" title="닫기" data-i18n-title="command.page.headerfooterClose.tooltip"><span class="tb-sprite icon-close"></span><span class="tb-label" data-i18n="command.page.headerfooterClose.toolbarLabel">닫기</span></button>
+        <button class="tb-btn tb-hf-delete" data-cmd="page:headerfooter-delete" title="지우기" data-i18n-title="command.page.headerfooterDelete.tooltip"><span class="tb-sprite icon-delete"></span><span class="tb-label" data-i18n="command.page.headerfooterDelete.toolbarLabel">지우기</span></button>
         <span class="tb-sep"></span>
-        <button class="tb-btn" data-cmd="page:insert-field-pagenum" title="쪽 번호 삽입" data-i18n-title="command.page.insertFieldPagenum.tooltip"><span class="tb-icon-text">#</span><span class="tb-label" data-i18n="command.page.insertFieldPagenum.toolbarLabel">쪽번호</span></button>
-        <button class="tb-btn" data-cmd="page:insert-field-totalpage" title="총 쪽수 삽입" data-i18n-title="command.page.insertFieldTotalpage.tooltip"><span class="tb-icon-text">##</span><span class="tb-label" data-i18n="command.page.insertFieldTotalpage.toolbarLabel">총쪽수</span></button>
-        <button class="tb-btn" data-cmd="page:insert-field-filename" title="파일 이름 삽입" data-i18n-title="command.page.insertFieldFilename.tooltip"><span class="tb-icon-text">F</span><span class="tb-label" data-i18n="command.page.insertFieldFilename.toolbarLabel">파일명</span></button>
+        <button class="tb-btn" data-cmd="page:insert-field-pagenum" title="쪽 번호 삽입" data-i18n-title="command.page.insertFieldPagenum.tooltip"><span class="tb-sprite icon-page-number"></span><span class="tb-label" data-i18n="command.page.insertFieldPagenum.toolbarLabel">쪽번호</span></button>
+        <button class="tb-btn" data-cmd="page:insert-field-totalpage" title="총 쪽수 삽입" data-i18n-title="command.page.insertFieldTotalpage.tooltip"><span class="tb-sprite icon-total-pages"></span><span class="tb-label" data-i18n="command.page.insertFieldTotalpage.toolbarLabel">총쪽수</span></button>
+        <button class="tb-btn" data-cmd="page:insert-field-filename" title="파일 이름 삽입" data-i18n-title="command.page.insertFieldFilename.tooltip"><span class="tb-sprite icon-file-name"></span><span class="tb-label" data-i18n="command.page.insertFieldFilename.toolbarLabel">파일명</span></button>
       </div>
       <!-- 주석 편집 모드 전용 도구상자 (숨김) -->
       <div class="tb-group tb-mode-group tb-note-group" hidden>
@@ -513,7 +514,7 @@
         <button class="tb-btn" data-cmd="insert:endnote" title="미주" data-i18n-title="command.insert.endnote.tooltip.x25a949"><span class="tb-sprite icon-endnote"></span><span class="tb-label" data-i18n="command.insert.endnote.toolbarLabel.x25a949">미주</span></button>
         <button class="tb-btn" data-cmd="insert:endnote-shape" title="각주/미주 모양" data-i18n-title="command.insert.endnoteShape.tooltip"><span class="tb-sprite icon-endnote"></span><span class="tb-label" data-i18n-lines="command.insert.endnoteShape.toolbarLabel">각주/미주<br/>모양</span></button>
         <span class="tb-sep"></span>
-        <button class="tb-btn tb-note-close" data-cmd="insert:note-close" title="닫기 (Shift+Esc)" data-i18n-title="command.insert.noteClose.tooltip"><span class="tb-icon-text">×</span><span class="tb-label" data-i18n="command.insert.noteClose.toolbarLabel">닫기</span></button>
+        <button class="tb-btn tb-note-close" data-cmd="insert:note-close" title="닫기 (Shift+Esc)" data-i18n-title="command.insert.noteClose.tooltip"><span class="tb-sprite icon-close"></span><span class="tb-label" data-i18n="command.insert.noteClose.toolbarLabel">닫기</span></button>
       </div>
         </div>
       </div>

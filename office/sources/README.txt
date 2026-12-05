@@ -1,30 +1,52 @@
 Lucid Studio Office programs (Writer, Calc, Impress) — source and rebuild information
 
-The application code in this folder tree is licensed under the GNU Affero General Public License, version 3 or later. Third-party components retain their own licenses. The preferred editable source is the Lucid Studio source archive published with each release (Lucid-Studio-<version>-Source.zip); the application JavaScript, HTML and CSS are also distributed unminified inside every desktop package (resources/app/office/www, macOS: Lucid Studio.app/Contents/Resources/app/office/www).
+Lucid Studio application code
+  Licence: GNU Affero General Public License, version 3 or later (../AGPL-3.0.txt). Third-party components keep their own licences.
+  Preferred editable source: Lucid-Studio-<version>-Source.zip, published with every release at
+  https://github.com/WingedhussarYG/Hyeonjin-Jeong/releases . The Office application JavaScript, HTML and CSS are also distributed
+  unminified in the web edition and in every desktop package (resources/app/office/www; macOS:
+  Lucid Studio.app/Contents/Resources/app/office/www).
 
-The Lucid Office application code is licensed under the GNU Affero General Public License, version 3 or later. Third-party components retain their own licenses. Download Lucid-Office-0.4.0-source.zip from this directory for the application's preferred editable source, scripts and dependency lockfile. The application JavaScript, HTML and CSS are also distributed unminified at their original URLs and inside each desktop package's resources/app directory (macOS: Lucid Office.app/Contents/Resources/app).
+MuPDF 1.28.1 (AGPL-3.0-or-later, Artifex Software, Inc.)
+  Used unmodified through npm mupdf@1.28.1 (vendor/mupdf). Complete source, including third-party dependencies and the WASM build
+  scripts: release asset Third-Party-Source-MuPDF-1.28.1.tar.gz, identical to
+  https://mupdf.com/downloads/archive/mupdf-1.28.1-source.tar.gz (SHA-256 in mupdf-source.sha256). Extract it and follow
+  platform/wasm/BUILDING.md. Upstream tag 1.28.1, commit 20061bd45183f5a2bff8f43675e4da91e5ac2901:
+  https://github.com/ArtifexSoftware/mupdf/tree/1.28.1
 
-MuPDF 1.28.1 is distributed unmodified under AGPL-3.0-or-later, copyright Artifex Software, Inc. Its complete source, including third-party dependencies and the WASM build scripts, is published by Artifex at https://mupdf.com/downloads/archive/mupdf-1.28.1-source.tar.gz (SHA-256 in mupdf-source.sha256). Extract and follow platform/wasm/BUILDING.md. The exact upstream Git tag is 1.28.1, commit 20061bd45183f5a2bff8f43675e4da91e5ac2901: https://github.com/ArtifexSoftware/mupdf/tree/1.28.1 . The Lucid app uses npm mupdf@1.28.1 without changes to its engine binary.
+LibreOffice / ZetaOffice WASM engine (MPL-2.0 / LGPL-3.0-or-later; Qt components LGPL-3.0)
+  Downloaded from https://cdn.zetaoffice.net/zetaoffice_latest/ on 2026-10-08. The runtime versionrc reports build
+  efaf0670b4d055f838a2849becb10f08aa06a257, ZetaOffice_24_en-US. Upstream source and build instructions:
+    https://git.libreoffice.org/core/+/refs/heads/distro/allotropia/zeta-24-2
+    https://git.libreoffice.org/core/+/efaf0670b4d055f838a2849becb10f08aa06a257
+    https://github.com/allotropia/emscripten/tree/fixed-3.1.65
+    https://github.com/allotropia/qt5/tree/5.15.2%2Bwasm
+    https://github.com/allotropia/qtbase/tree/5.15.2%2Bwasm
+    https://github.com/allotropia/zetajs
+  Licence texts: ../office/licenses/. No restrictions are imposed on modifying or relinking the libraries, or on reverse
+  engineering to debug such modifications. To use a rebuilt engine, replace the runtime files; their hashes and HTTP content
+  encodings are recorded in ../office/runtime-manifest.json. In the source archive soffice.wasm is stored as Brotli segments
+  in engine/soffice.wasm.part*, which scripts/build.py joins and checks. The .wasm and .data files are served with
+  Content-Encoding: br; do not decompress them without changing the server's encoding rules.
 
-General word-processing: ZetaOffice / LibreOffice WASM, downloaded from https://cdn.zetaoffice.net/zetaoffice_latest/ on 2026-10-08. The runtime versionrc reports build efaf0670b4d055f838a2849becb10f08aa06a257, ZetaOffice_24_en-US. Upstream source/build instructions, as identified by the distributor:
-https://git.libreoffice.org/core/+/refs/heads/distro/allotropia/zeta-24-2
-https://git.libreoffice.org/core/+/efaf0670b4d055f838a2849becb10f08aa06a257
-https://github.com/allotropia/emscripten/tree/fixed-3.1.65
-https://github.com/allotropia/qt5/tree/5.15.2%2Bwasm
-https://github.com/allotropia/qtbase/tree/5.15.2%2Bwasm
-https://github.com/allotropia/zetajs
-LibreOffice is available under MPL-2.0 and LGPLv3+; Qt components under LGPLv3 and other licenses as stated upstream. Corresponding source remains available at the above repositories. License texts are included under office/licenses. No restrictions are imposed on modifying/relinking the libraries or reverse engineering to debug such modifications. Replace the runtime files to use your rebuilt engine; their hashes and HTTP content encodings are recorded in office/runtime-manifest.json. The .wasm and .data assets are stored with Brotli compression and served with Content-Encoding: br. Emscripten fetch transparently decompresses them. Do not Brotli-decompress them without updating the HTTP server's encoding rules.
+ZetaJS: MIT; office/zeta.js is the editable source. The Lucid UNO bridge, host and PDF worker are separate editable files.
+Tesseract.js 7.0.0 and tesseract.js-core (package-lock.json): Apache-2.0. Source: https://github.com/naptha/tesseract.js and
+  https://github.com/naptha/tesseract.js-core . Models: https://github.com/tesseract-ocr/tessdata_fast (Apache-2.0).
+  Native Tesseract: https://github.com/tesseract-ocr/tesseract . Leptonica (BSD): https://github.com/DanBloomberg/leptonica
+rhwp 0.8.7: MIT, https://github.com/edwardkim/rhwp/tree/v0.8.7 . Its distribution and font notices remain intact. Lucid Studio
+  adapts the page shell (rhwp/index.html, lucid-theme.css, lucid-toolbar.css, service-worker precache list) and draws its own
+  toolbar icons (rhwp/images/lucid-toolbar*.svg, generated by scripts/make-writer-toolbar.py).
+Electron 44.9.3: MIT with Chromium notices, shipped inside the desktop packages. Source: https://github.com/electron/electron/tree/v44.9.3
 
-ZetaJS wrapper: MIT; the bundled zeta.js is the editable source. The Lucid UNO bridge, host and PDF worker are separately editable files. Original notices are preserved.
-Tesseract.js 7.0.0 and tesseract.js-core (see package-lock.json): Apache-2.0. Source and build instructions: https://github.com/naptha/tesseract.js and https://github.com/naptha/tesseract.js-core . Korean/English OCR models: https://github.com/tesseract-ocr/tessdata_fast (Apache-2.0). Native Tesseract source: https://github.com/tesseract-ocr/tesseract . Leptonica source and BSD notices: https://github.com/DanBloomberg/leptonica . OCR scripts, cores and language models are bundled locally.
-rhwp 0.8.7: MIT, https://github.com/edwardkim/rhwp/tree/v0.8.7 . Its embedded distribution and font notices remain intact. Nanum TTF files were losslessly decoded from the bundled OFL-licensed WOFF2 fonts for the additional engines.
-Electron 44.9.3: MIT and Chromium notices shipped inside the portable distributions. Source: https://github.com/electron/electron/tree/v44.9.3 . It is a separate unmodified application runtime.
+Rebuilding (from the root of the source archive)
+  1. Python 3.11 or later; Node.js 18 or later for the preview and Windows icon steps.
+  2. Web edition:  python3 scripts/build.py web   then   node scripts/preview.mjs --port 3000   and open http://localhost:3000/
+     The server must send Cross-Origin-Opener-Policy: same-origin and Cross-Origin-Embedder-Policy: require-corp, and
+     Content-Encoding: br for office/runtime/soffice.wasm and soffice.data (scripts/preview.mjs and office/_headers do this).
+     For hosts that cannot set headers (GitHub Pages):  python3 scripts/build.py pages
+  3. Desktop packages:  python3 scripts/build.py desktop  (or -p linux-x64 for one platform). Electron, FFmpeg and rcodesign are
+     downloaded from the pinned addresses in scripts/build.py and checked against their SHA-256.
+  4. Tests:  node scripts/test-pdf-tools.mjs,  node scripts/test-pdf-reader.mjs,  node scripts/check-pdf.mjs
+  The PDF checks use generated documents, not user content.
 
-Rebuild Lucid application:
-1. Extract the source ZIP over a copy of the included web assets. Run npm ci for the pinned dependencies if rebuilding vendor files.
-2. The web app has no transpilation step. Serve web/ with COOP same-origin, COEP require-corp, and the Content-Encoding rules described above. Ordinary file:// opening does not work.
-3. Desktop: copy web/ into desktop/www/, run desktop/main.cjs with Electron 44.7.0. The main process serves assets from loopback with isolation headers. Packaging scripts retain binary permissions and macOS symlinks. Do not enable Node integration in the document renderer.
-4. Native tests are in desktop/selftest.cjs, test-office.cjs and test-workspace.cjs; pure PDF checks in scripts/check-pdf.mjs. These tests use generated documents, not user content. Some test paths refer to the original build workspace; adjust for your system.
-5. Deployment build: python scripts/build-site.py. The server serves only content-addressed packaged assets. Its limited upload endpoint requires an expiring release secret; never place credentials in source. Document content remains on the user's device.
-
-There is no warranty. Same-engine roundtrip checks do not certify compatibility with Hancom, Microsoft Word or ezPDF.
+There is no warranty. Same-engine round-trip checks do not certify compatibility with Hancom, Microsoft Word or ezPDF.

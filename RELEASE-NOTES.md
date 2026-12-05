@@ -7,6 +7,7 @@
 | macOS 13 이상 (Intel) | `Lucid-Studio-1.2.0-macOS-x64.zip` | 위와 같음 |
 | Linux x64 / ARM64 | `Lucid-Studio-1.2.0-Linux-x64.zip`, `Lucid-Studio-1.2.0-Linux-arm64.zip` | 폴더 안의 `./lucid-studio` |
 | 통합 소스 | `Lucid-Studio-1.2.0-Source.zip` | `python3 scripts/build.py all` |
+| 제3자 소스 | `Third-Party-Source-FFmpeg-6.1.1.tar.xz`, `Third-Party-Source-MuPDF-1.28.1.tar.gz` | GPL · AGPL 구성 요소의 전체 소스 |
 
 서명 · 공증을 받지 않은 빌드입니다. Windows SmartScreen에서는 "추가 정보 → 실행"을 선택하고, macOS에서 열리지 않으면 터미널에서 `xattr -cr "Lucid Studio.app"` 을 실행한 뒤 다시 여세요. 파일 검증값은 `SHA256SUMS.txt`에 있습니다.
 
@@ -22,5 +23,8 @@
 - Calc · Impress가 시작되지 않던 문제를 고쳤습니다.
 - 통합 소스를 한 벌 구조로 정리했습니다(중복 사본 · 지난 검증 기록 제거).
 - 런처의 영어 · 독일어 · 프랑스어 · 스페인어 · 일본어 · 중국어 화면에 남아 있던 한국어 문구를 모두 번역했습니다(12월 2일 재게시분).
+- Writer(HWP) 툴바와 메뉴 아이콘을 Lucid Studio가 직접 그린 아이콘으로 모두 바꿨습니다. 글자로만 표시되던 문단 번호 · 글머리표 · 회전 · 대칭 · 이력 관리 · 문서 비교 · 쪽 번호 등 18개 단추에도 아이콘을 넣었습니다(12월 5일 재게시분).
+- 줄바꿈된 툴바 이름이 조각별로 잘못 번역되던 문제를 고쳤습니다(예: 영어 "Cut", "Formatting Marks"). 6개 언어의 툴바 이름 오역과 글자 서식 단추 견본을 바로잡았습니다(12월 5일 재게시분).
+- 오픈소스 고지를 정리했습니다: Stage · Board 고지 파일 추가, Office 고지와 소스 안내를 1.2.0 기준으로 갱신, FFmpeg 라이선스 표기 정정(LGPL-3.0), macOS FFmpeg 소스 제공 약속 추가, FFmpeg 6.1.1과 MuPDF 1.28.1 전체 소스를 릴리스에 함께 게시(12월 5일 재게시분).
 
 확인 범위: Linux x64에서 런처와 9개 프로그램의 기동과 새 기능을 확인했습니다. Windows · macOS 실기기 실행은 확인하지 못했습니다.

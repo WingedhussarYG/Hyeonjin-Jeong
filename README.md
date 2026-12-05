@@ -42,7 +42,7 @@ python3 scripts/build.py all                    # 전 플랫폼 + 웹 + 소스 Z
 
 데스크톱 빌드는 Electron · FFmpeg · (macOS용) 서명 도구를 고정된 주소에서 받아 SHA-256을 확인한 뒤 `.cache/`에 보관합니다. 다섯 플랫폼 모두 Linux 한 대에서 만들 수 있습니다.
 
-구조, 프로그램별 수정 방법, 배포 절차, 알려진 한계는 [HANDOFF.md](HANDOFF.md)에 정리했습니다.
+구조, 프로그램별 수정 방법, 배포 절차, 알려진 한계는 [HANDOFF.md](https://github.com/WingedhussarYG/Hyeonjin-Jeong/blob/lucid-studio/HANDOFF.md)에 정리했습니다.
 
 ## 1.2.0에서 바뀐 것
 
@@ -59,4 +59,11 @@ python3 scripts/build.py all                    # 전 플랫폼 + 웹 + 소스 Z
 
 ## 라이선스
 
-Lucid Studio가 직접 작성한 코드는 AGPL-3.0-or-later입니다([LICENSE](LICENSE)). 포함된 구성 요소의 고지는 [licenses/THIRD-PARTY-NOTICES.md](licenses/THIRD-PARTY-NOTICES.md)에 있습니다.
+| 대상 | 라이선스 |
+| --- | --- |
+| 런처 · 라이브러리 · Stage · Board · 데스크톱/웹 호스트 · 빌드 스크립트 | AGPL-3.0-or-later ([LICENSE](https://github.com/WingedhussarYG/Hyeonjin-Jeong/blob/lucid-studio/LICENSE)) |
+| Office 프로그램 Writer · Calc · Impress (Writer 툴바 아이콘 포함) | AGPL-3.0-or-later |
+| Studio 편집기 Pixel · Vector · Press · Cut | MIT ([Lucid-Suite-LICENSE.txt](https://github.com/WingedhussarYG/Hyeonjin-Jeong/blob/lucid-studio/licenses/Lucid-Suite-LICENSE.txt)) |
+| 포함된 제3자 구성 요소 (rhwp, LibreOffice/ZetaOffice, MuPDF, FFmpeg, three.js, Mediabunny, 글꼴 등) | 각자의 라이선스 |
+
+전체 고지는 [licenses/THIRD-PARTY-NOTICES.md](https://github.com/WingedhussarYG/Hyeonjin-Jeong/blob/lucid-studio/licenses/THIRD-PARTY-NOTICES.md)에 있습니다. 웹판에서는 `/studio/licenses/`, 데스크톱판에서는 `resources/app/licenses` 폴더에서 볼 수 있습니다. GPL · AGPL 구성 요소(FFmpeg 6.1.1 macOS판, MuPDF 1.28.1)의 전체 소스는 릴리스에 `Third-Party-Source-*` 파일로 함께 올립니다.
