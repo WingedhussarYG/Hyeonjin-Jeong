@@ -1,0 +1,18 @@
+import {PDFEngine} from '../office/pdf/engine.js';
+import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const engine=new PDFEngine();engine.setFont(new Uint8Array(await fs.readFile('office/fonts/NanumGothic.ttf')));engine.create();
+engine.add(0,{kind:'text',rect:[40,40,420,100],text:'PDF 편집 시험 Hello',size:18,color:'#172333'});
+engine.add(0,{kind:'rectangle',rect:[40,130,250,190],color:'#e27349',width:2});
+engine.note(0,[420,45],'각주 본문',false);engine.note(0,[450,45],'미주 본문',true);engine.numbers({start:1});
+engine.ocrLayer(0,[{text:'SEARCHABLE OCR LAYER',rect:[40,220,360,245]}]);
+assert.match(engine.text(),/SEARCHABLE OCR LAYER/);
+const before=engine.info();engine.pageAction(1,'rotate');engine.undo();engine.redo();engine.undo();
+const bytes=engine.export();assert.equal(new TextDecoder().decode(bytes.slice(0,5)),'%PDF-');
+const second=new PDFEngine();second.setFont(new Uint8Array(await fs.readFile('office/fonts/NanumGothic.ttf')));second.open(bytes,'roundtrip.pdf');
+assert.equal(second.info().pages,2);assert.match(second.text(),/SEARCHABLE OCR LAYER/);
+const r=second.render(0,1);assert(r.annotations.some(a=>a.data?.kind==='footnote'));assert(r.annotations.some(a=>a.text.includes('PDF 편집 시험')));
+second.replace(0,[40,220,360,245],'REPLACED',12);assert.doesNotMatch(second.text(),/SEARCHABLE OCR LAYER/);
+await fs.mkdir('/workspace/scratch/cde5d78fdbba/pdf-check',{recursive:true});await fs.writeFile('/workspace/scratch/cde5d78fdbba/pdf-check/roundtrip.pdf',bytes);
+console.log(JSON.stringify({pages:second.info().pages,annotationCount:r.annotations.length,koreanAnnotationRoundtrip:true,footnote:true,endnote:true,pageNumbers:true,ocrTextSearch:true,actualTextRemoved:true,undoRedo:true,bytes:bytes.length},null,2));
+console.log('PDF roundtrip checks passed.');

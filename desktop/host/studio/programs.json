@@ -1,0 +1,112 @@
+[
+ {
+  "id": "pixel",
+  "kind": "suite",
+  "group": "studio",
+  "name": "Pixel",
+  "title": "Lucid Pixel",
+  "mark": "Px",
+  "color": "#8db8f0",
+  "desc": "이미지 · 레이어 · 보정",
+  "single": true,
+  "accept": "\\.(png|jpe?g|webp|gif|bmp|tiff?|psd|psb|lpx|avif)$"
+ },
+ {
+  "id": "vector",
+  "kind": "suite",
+  "group": "studio",
+  "name": "Vector",
+  "title": "Lucid Vector",
+  "mark": "V",
+  "color": "#e2ad73",
+  "desc": "패스 · 아트보드 · SVG / PDF",
+  "single": true,
+  "accept": "\\.(svg|ai|eps|lvx)$"
+ },
+ {
+  "id": "press",
+  "kind": "suite",
+  "group": "studio",
+  "name": "Press",
+  "title": "Lucid Press",
+  "mark": "P",
+  "color": "#d8a1c5",
+  "desc": "페이지 · 출판물 · IDML",
+  "single": true,
+  "accept": "\\.(lpd|idml|indd)$"
+ },
+ {
+  "id": "cut",
+  "kind": "suite",
+  "group": "studio",
+  "name": "Cut",
+  "title": "Lucid Cut",
+  "mark": "Cu",
+  "color": "#b8a0ee",
+  "desc": "영상 · 오디오 타임라인 편집",
+  "single": true,
+  "accept": "\\.(mp4|mov|m4v|mkv|webm|avi|wav|mp3|m4a|flac|ogg|lcut)$"
+ },
+ {
+  "id": "stage",
+  "kind": "suite",
+  "group": "studio",
+  "name": "Stage",
+  "title": "Lucid Stage",
+  "mark": "3D",
+  "color": "#7fd3e8",
+  "desc": "3D 장면 · 포즈 · 카메라 · 렌더",
+  "single": true,
+  "accept": "\\.(glb|gltf|fbx|obj|stl|ply|lstage)$"
+ },
+ {
+  "id": "board",
+  "kind": "suite",
+  "group": "studio",
+  "name": "Board",
+  "title": "Lucid Board",
+  "mark": "Bd",
+  "color": "#f2c46d",
+  "desc": "무드보드 · 스토리보드",
+  "single": true,
+  "accept": "\\.lboard$"
+ },
+ {
+  "id": "writer",
+  "kind": "office",
+  "group": "office",
+  "name": "Writer",
+  "title": "Lucid Writer",
+  "mark": "W",
+  "color": "#7aa7ff",
+  "desc": "HWP · Word · PDF 문서",
+  "route": "/writer.html",
+  "accept": "\\.(hwp|hwpx|hml|docx?|docm|dotx?|odt|ott|rtf|txt|html?|fodt|pdf|pages)$"
+ },
+ {
+  "id": "calc",
+  "kind": "office",
+  "group": "office",
+  "name": "Calc",
+  "title": "Lucid Calc",
+  "mark": "C",
+  "color": "#6fcf97",
+  "desc": "스프레드시트 · XLSX · CSV",
+  "route": "/calc.html",
+  "engine": true,
+  "accept": "\\.(xlsx|xls|xlsm|xlsb|xltx|ods|ots|fods|csv|tsv|numbers)$"
+ },
+ {
+  "id": "impress",
+  "kind": "office",
+  "group": "office",
+  "name": "Impress",
+  "title": "Lucid Impress",
+  "mark": "I",
+  "color": "#f2994a",
+  "desc": "프레젠테이션 · PPTX · ODP",
+  "route": "/impress.html",
+  "engine": true,
+  "accept": "\\.(pptx|ppt|pptm|potx|ppsx|odp|otp|fodp|key)$"
+ }
+]

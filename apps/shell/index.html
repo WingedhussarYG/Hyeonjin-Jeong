@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head><link rel="stylesheet" href="__studio/locale.css"><script src="__studio/locale.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f1115">
+<meta name="description" content="루시드 스튜디오: 이미지, 벡터, 출판, 영상, 3D, 보드 편집기와 문서, 스프레드시트, 프레젠테이션 프로그램을 하나의 런처에서 실행합니다.">
+<title>Lucid Studio</title>
+<link rel="icon" href="__studio/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="__studio/ui.css">
+<link rel="stylesheet" href="launcher.css">
+</head>
+<body>
+<aside id="sidebar" aria-label="프로그램"></aside>
+<div id="main">
+ <header id="tabbar">
+  <button class="btn ghost small" id="menu-toggle" type="button" aria-label="프로그램 메뉴" aria-controls="sidebar">☰</button>
+  <nav id="tabs" role="tablist" aria-label="열린 프로그램"></nav>
+  <div class="tab-tools"><button class="btn ghost small" id="open-files" type="button" title="파일 열기 (프로그램 자동 선택)"></button></div>
+ </header>
+ <main id="content" tabindex="-1"><div id="page" class="scroll"></div></main>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<noscript><p style="padding:24px">Lucid Studio 런처는 JavaScript가 필요합니다.</p></noscript>
+<script type="module" src="launcher.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "lucid-studio",
+  "productName": "Lucid Studio",
+  "version": "1.2.0",
+  "private": true,
+  "main": "main.cjs",
+  "license": "AGPL-3.0-or-later",
+  "description": "Lucid Studio: one portable launcher for the Studio editors (Pixel, Vector, Press, Cut, Stage, Board) and the Office programs (Writer, Calc, Impress)",
+  "author": {
+    "name": "Lucid Studio contributors"
+  },
+  "homepage": "https://github.com/WingedhussarYG/Hyeonjin-Jeong",
+  "desktopName": "lucid-studio.desktop"
+}
