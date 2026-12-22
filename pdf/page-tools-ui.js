@@ -1,24 +1,21 @@
 // Writer PDF page tools: menu entries and dialogs for the operations in page-tools.js.
 // installPageToolsUI(editor) adds them to the "페이지 관리" menu and returns the handler for those entries.
+import {extraTools, addExtraStyle} from './extras-ui.js';
+import {bandDialog, watermarkDialog, removeWatermarks} from './marks-ui.js';
+
 const escapeText = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 const byId = id => document.getElementById(id);
 
-const MENU = [
-  ['organize', '페이지 정리 (순서·회전·삭제)…'],
-  ['extract', '페이지 추출…'],
-  ['split', '여러 파일로 나누기…'],
-  ['insert', '다른 PDF에서 페이지 넣기…'],
-  ['images-in', '이미지를 페이지로 추가…'],
-  ['images-out', '페이지를 이미지로 저장…'],
-  ['running', '머리말 · 꼬리말…'],
-  ['watermark', '워터마크…'],
-  ['bookmarks', '책갈피…'],
-  ['find-redact', '문구 찾아 지우기…'],
-  ['comments', '주석 목록…'],
-  ['attachments', '첨부 파일…'],
-  ['flatten', '주석 · 양식을 본문에 병합'],
-  ['clear-info', '문서 정보 지우기']
-];
+// Entries per menu of the navigation bar: #pdf-pages, #pdf-insert, #pdf-notes, #pdf-document and #pdf-view.
+const MENU = {
+  pages:[['organize', '페이지 정리 (순서·회전·삭제)…'], ['page-copy', '페이지 복사'], ['page-cut', '페이지 잘라내기'], ['page-paste', '페이지 붙여넣기'], ['duplicate', '페이지 복제…'], ['replace', '페이지 바꾸기…'],
+    ['rotate-left', '왼쪽으로 회전'], ['rotate-range', '여러 쪽 회전…'], ['delete-range', '여러 쪽 삭제…'], ['insert', '다른 PDF에서 페이지 넣기…'], ['images-in', '이미지를 페이지로 추가…'], ['extract', '페이지 추출…'], ['split', '여러 파일로 나누기…']],
+  insert:[['header', '머리말…'], ['footer', '꼬리말…'], ['watermark', '워터마크 삽입…'], ['watermark-edit', '워터마크 편집…'], ['watermark-remove', '워터마크 삭제'], ['stamp', '스탬프…'], ['link', '링크 (영역 드래그)'], ['bookmarks', '책갈피…'], ['outline', '목차 편집…'], ['attach-add', '문서에 파일 첨부…'], ['attachments', '첨부 파일 목록…']],
+  notes:[['comments', '주석 목록…'], ['author', '작성자 이름…'], ['annotations-out', '주석 내보내기'], ['annotations-in', '주석 가져오기…'], ['annotations-clear', '주석 모두 삭제…'], ['flatten-annotations', '주석을 본문에 병합'],
+    ['forms-out', '양식 데이터 내보내기 (XFDF)'], ['forms-in', '양식 데이터 가져오기…'], ['forms-reset', '양식 초기화'], ['flatten-forms', '양식을 본문에 병합']],
+  document:[['print', '인쇄…'], ['security', '문서 보안…'], ['privacy', '개인정보 찾아 지우기…'], ['find-redact', '문구 찾아 지우기…'], ['reduce', '파일 크기 줄이기…'], ['html', 'HTML로 저장'], ['images-out', '페이지를 이미지로 저장…'], ['fonts', '글꼴 목록…'], ['layers', '레이어…'], ['clear-info', '문서 정보 지우기']],
+  view:[['side', '쪽 목록 · 목차 패널'], ['fit-width', '폭 맞춤'], ['fit-page', '쪽 맞춤'], ['fit-height', '높이 맞춤'], ['continuous', '연속 보기'], ['double', '두 쪽 보기'], ['slides', '슬라이드 쇼'], ['toggle-annotations', '주석 숨기기 · 보이기'], ['toggle-fields', '양식 입력란 강조']]
+};
 
 // "1-3, 7, 10-" -> zero-based page indexes (in the order written).
 export function parsePages(text, total) {
@@ -61,11 +58,8 @@ export function zipFiles(files) {
 }
 
 export function installPageToolsUI(editor) {
-  const menu = editor.q('pages');
-  const group = document.createElement('optgroup');
-  group.label = '페이지 도구';
-  for (const [value, label] of MENU) group.append(new Option(label, 'tool:' + value));
-  menu.append(group);
+  for (const [name, entries] of Object.entries(MENU)) for (const [value, label] of entries) editor.q(name).append(new Option(label, 'tool:' + value));
+  addExtraStyle();
   if (!document.getElementById('pdf-page-tools-style')) {
     const style = document.createElement('style');
     style.id = 'pdf-page-tools-style';
@@ -86,6 +80,7 @@ export function installPageToolsUI(editor) {
   // Like editor.mutate, but hands back the operation's own result (counts and so on) after the view refresh.
   async function apply(method, ...args) {
     const result = await editor.call(method, ...args);
+    editor.side.changed(); editor.lastQuery = null;
     await editor.refresh();
     editor.host.changed();
     return result;
@@ -170,7 +165,7 @@ export function installPageToolsUI(editor) {
       const file = await editor.pick('.pdf');
       if (!file) return;
       const bytes = new Uint8Array(await file.arrayBuffer());
-      const choice = await editor.host.form('다른 PDF에서 페이지 넣기', `<p class="muted">${escapeText(file.name)}</p>` +
+      const choice = await editor.host.form('다른 PDF에서 페이지 넣기', `<p class="muted" translate="no">${escapeText(file.name)}</p>` +
         field('가져올 쪽 (비우면 전체, 예: 2-5)', '<input id="pdf-tool-range" type="text" placeholder="전체">') +
         field(`넣을 위치: 이 쪽 번호 앞 (1–${total() + 1}, ${total() + 1} = 맨 뒤)`, `<input id="pdf-tool-at" type="number" min="1" max="${total() + 1}" value="${editor.page + 2}">`),
         () => ({range:byId('pdf-tool-range').value.trim(), at:Number(byId('pdf-tool-at').value)}));
@@ -200,43 +195,14 @@ export function installPageToolsUI(editor) {
       if (files.length === 1) editor.host.download(files[0].bytes, files[0].name, 'image/' + choice.format);
       else editor.host.download(zipFiles(files), `${stem()}_이미지.zip`, 'application/zip');
     },
-    async running() {
-      const slots = band => ['left', 'center', 'right'].map((slot, at) => field(['왼쪽', '가운데', '오른쪽'][at], `<input id="pdf-run-${band}-${slot}" type="text">`)).join('');
-      const choice = await editor.host.form('머리말 · 꼬리말', '<p class="muted">쓸 수 있는 기호: {page} 쪽 번호 · {pages} 전체 쪽수 · {date} 오늘 날짜 · {file} 파일 이름. 비워 둔 칸은 넣지 않으며, 이 프로그램으로 넣었던 같은 줄은 교체됩니다.</p>' +
-        '<strong>머리말</strong>' + slots('header') + '<strong>꼬리말</strong>' + slots('footer') +
-        field('글자 크기 (pt)', '<input id="pdf-run-size" type="number" min="6" max="36" value="10">') +
-        field(`적용할 쪽 (예: 2-${total()})`, `<input id="pdf-tool-range" type="text" value="${all()}">`) +
-        '<label class="field"><span><input id="pdf-run-skip" type="checkbox"> 범위의 첫 쪽은 건너뛰기</span></label>',
-        () => ({bands:Object.fromEntries(['header', 'footer'].map(band => [band, Object.fromEntries(['left', 'center', 'right'].map(slot => [slot, byId(`pdf-run-${band}-${slot}`).value]))])),
-          size:Number(byId('pdf-run-size').value), range:byId('pdf-tool-range').value, skipFirst:byId('pdf-run-skip').checked}));
-      const pages = parsePages(choice.range, total());
-      const from = Math.min(...pages), to = Math.max(...pages);
-      let applied = 0;
-      for (const band of ['header', 'footer']) {
-        const texts = choice.bands[band];
-        if (!Object.values(texts).some(text => text.trim())) continue;
-        await apply('runningText', {band, ...texts, size:choice.size, from, to, skipFirst:choice.skipFirst});
-        applied++;
-      }
-      if (!applied) throw Error('머리말이나 꼬리말에 넣을 내용을 입력하세요.');
-    },
-    async watermark() {
-      const choice = await editor.host.form('워터마크', field('문구', '<input id="pdf-wm-text" type="text" value="대외비" maxlength="80">') +
-        field('글자 크기 (pt)', '<input id="pdf-wm-size" type="number" min="8" max="300" value="64">') +
-        field('기울기 (도)', '<input id="pdf-wm-angle" type="number" min="-90" max="90" value="45">') +
-        field('불투명도 (%)', '<input id="pdf-wm-opacity" type="number" min="2" max="100" value="18">') +
-        field('색', '<input id="pdf-wm-color" type="color" value="#808080">') +
-        field('적용할 쪽', `<input id="pdf-tool-range" type="text" value="${all()}">`) +
-        '<label class="field"><span><input id="pdf-wm-remove" type="checkbox"> 이 프로그램으로 넣은 워터마크 지우기</span></label>',
-        () => ({text:byId('pdf-wm-text').value, size:Number(byId('pdf-wm-size').value), angle:Number(byId('pdf-wm-angle').value), opacity:Number(byId('pdf-wm-opacity').value) / 100,
-          color:byId('pdf-wm-color').value, range:byId('pdf-tool-range').value, remove:byId('pdf-wm-remove').checked}));
-      const pages = parsePages(choice.range, total());
-      const info = await apply('watermark', {...choice, from:Math.min(...pages), to:Math.max(...pages)});
-      editor.host.toast(choice.remove ? `${info.changed}쪽에서 워터마크를 지웠습니다.` : `${info.changed}쪽에 워터마크를 넣었습니다.`);
-    },
+    header() { return bandDialog(editor, 'header'); },
+    footer() { return bandDialog(editor, 'footer'); },
+    watermark() { return watermarkDialog(editor); },
+    'watermark-edit'() { return watermarkDialog(editor, true); },
+    'watermark-remove'() { return removeWatermarks(editor); },
     async bookmarks() {
       const outline = await editor.call('outline');
-      const rows = (items, depth, top) => items.map((item, index) => `<tr><td style="padding-left:${6 + depth * 16}px">${escapeText(item.title)}</td><td>${item.page === null ? '' : item.page + 1}</td><td>` +
+      const rows = (items, depth, top) => items.map((item, index) => `<tr><td style="padding-left:${6 + depth * 16}px" translate="no">${escapeText(item.title)}</td><td>${item.page === null ? '' : item.page + 1}</td><td>` +
         (item.page === null ? '' : `<button type="button" data-go="${item.page}">이동</button>`) + (top ? ` <button type="button" data-drop="${index}">삭제</button>` : '') + '</td></tr>' + rows(item.children, depth + 1, false)).join('');
       const done = editor.host.form('책갈피', `<div class="pdf-tool-list" id="pdf-bookmarks"><table><tr><th>이름</th><th>쪽</th><th></th></tr>${rows(outline, 0, true) || '<tr><td colspan="3" class="muted">책갈피가 없습니다.</td></tr>'}</table></div>` +
         field(`새 책갈피 이름 (현재 ${editor.page + 1}쪽으로 연결)`, '<input id="pdf-bookmark-title" type="text">'), () => ({title:byId('pdf-bookmark-title').value.trim()}));
@@ -261,7 +227,7 @@ export function installPageToolsUI(editor) {
     async comments() {
       const list = await editor.call('comments');
       const done = editor.host.form('주석 목록', `<div class="pdf-tool-list" id="pdf-comment-list"><table><tr><th>쪽</th><th>종류</th><th>내용</th><th>작성자</th></tr>` +
-        (list.map(item => `<tr data-page="${item.page}" style="cursor:pointer"><td>${item.page + 1}</td><td>${escapeText(item.kind || item.type)}</td><td>${escapeText(item.text).slice(0, 300)}</td><td>${escapeText(item.author)}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">주석이 없습니다.</td></tr>') +
+        (list.map(item => `<tr data-page="${item.page}" style="cursor:pointer"><td>${item.page + 1}</td><td>${escapeText(item.kind || item.type)}</td><td translate="no">${escapeText(item.text).slice(0, 300)}</td><td translate="no">${escapeText(item.author)}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">주석이 없습니다.</td></tr>') +
         '</table></div><label class="field"><span><input id="pdf-comment-save" type="checkbox"> 확인을 누르면 목록을 CSV로 저장</span></label>', () => ({save:byId('pdf-comment-save').checked}));
       let target = null;
       byId('pdf-comment-list').onclick = event => { const row = event.target.closest('tr[data-page]'); if (row) { target = Number(row.dataset.page); byId('workspace-ok')?.click(); } };
@@ -276,16 +242,12 @@ export function installPageToolsUI(editor) {
     async attachments() {
       const list = await editor.call('attachments');
       const done = editor.host.form('첨부 파일', `<div class="pdf-tool-list" id="pdf-attachment-list"><table><tr><th>이름</th><th>크기</th><th></th></tr>` +
-        (list.map((item, index) => `<tr><td>${escapeText(item.file)}</td><td>${item.size ? Math.ceil(item.size / 1024) + ' KB' : ''}</td><td><button type="button" data-save="${index}">저장</button></td></tr>`).join('') || '<tr><td colspan="3" class="muted">이 PDF에는 첨부 파일이 없습니다.</td></tr>') + '</table></div>', () => true);
-      let chosen = null;
-      byId('pdf-attachment-list').onclick = event => { const button = event.target.closest('button[data-save]'); if (button) { chosen = list[Number(button.dataset.save)]; byId('workspace-ok')?.click(); } };
+        (list.map((item, index) => `<tr><td translate="no">${escapeText(item.file)}${item.page === undefined ? '' : ` <span class="muted">(${item.page + 1}쪽)</span>`}</td><td>${item.size ? Math.ceil(item.size / 1024) + ' KB' : ''}</td><td><button type="button" data-save="${index}">저장</button>${item.page === undefined ? ` <button type="button" data-drop="${index}">삭제</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="3" class="muted">이 PDF에는 첨부 파일이 없습니다.</td></tr>') + '</table></div>', () => true);
+      let chosen = null, dropped = null;
+      byId('pdf-attachment-list').onclick = event => { const button = event.target.closest('button'); if (!button) return; if (button.dataset.drop) dropped = list[Number(button.dataset.drop)]; else chosen = list[Number(button.dataset.save)]; byId('workspace-ok')?.click(); };
       await done;
+      if (dropped) { await apply('removeAttachment', dropped.name); return editor.host.toast(`${dropped.file} 첨부를 삭제했습니다.`); }
       if (chosen) editor.host.download(await editor.call('attachmentBytes', chosen.name), chosen.file.replace(/[\\/:*?"<>|]/g, '_'), chosen.type || 'application/octet-stream');
-    },
-    async flatten() {
-      if (!confirm('주석과 양식 입력란을 본문에 합칩니다. 합친 뒤에는 개별 수정이 안 됩니다. 계속할까요?')) return;
-      await apply('flattenAll');
-      editor.host.toast('주석과 양식을 본문에 병합했습니다.');
     },
     async 'clear-info'() {
       if (!confirm('제목 · 작성자 · 주제 · 키워드 · 작성 프로그램 정보와 XMP 메타데이터를 지웁니다. 계속할까요?')) return;
@@ -294,11 +256,13 @@ export function installPageToolsUI(editor) {
     }
   };
 
+  Object.assign(tools, extraTools(editor, {apply, stem, total, withPassword, parsePages}));
+
   // Called by PDFEditor.pageMenu; returns true when the value belonged to this module.
-  return async value => {
+  return async (value, argument) => {
     if (!value.startsWith('tool:')) return false;
     const run = tools[value.slice(5)];
-    if (run) await run();
+    if (run) await run(argument);
     return true;
   };
 }

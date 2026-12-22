@@ -1,13 +1,12 @@
-// Page-level PDF tools for Lucid Writer: organise, extract, split, insert, running headers and footers,
-// watermarks, bookmarks, page images, flattening, find-and-redact, attachments and a comment list.
+// Page-level PDF tools for Lucid Writer: organise, extract, split, insert,
+// bookmarks, page images, flattening, find-and-redact, attachments and a comment list.
 // They are added to PDFEngine so the worker can call them like the built-in operations.
 
-export const pageToolMethods = ['arrange', 'extractPages', 'splitEvery', 'insertPages', 'runningText', 'watermark',
-  'outline', 'addBookmark', 'removeBookmark', 'pageImage', 'imagePages', 'flattenAll', 'clearInfo', 'redactText',
+export const pageToolMethods = ['arrange', 'extractPages', 'splitEvery', 'insertPages',
+  'outline', 'addBookmark', 'removeBookmark', 'pageImage', 'imagePages', 'clearInfo', 'redactText',
   'attachments', 'attachmentBytes', 'comments'];
 
 const A4 = [595.28, 841.89];
-const hexToRgb = value => (/^#[0-9a-f]{6}$/i.test(value || '') ? value : '#808080').slice(1).match(/../g).map(part => parseInt(part, 16) / 255);
 const fixed = value => Number(Number(value).toFixed(4));
 
 export function installPageTools(Engine, mupdf, tagOf) {
@@ -18,28 +17,6 @@ export function installPageTools(Engine, mupdf, tagOf) {
       if (!Array.isArray(list) || (!list.length && !allowEmpty)) throw Error('페이지를 한 장 이상 지정하세요.');
       for (const index of list) if (!Number.isInteger(index) || index < 0 || index >= total) throw Error('잘못된 페이지 번호가 있습니다.');
       return list;
-    },
-    range(from = 0, to) {
-      const last = this.doc.countPages() - 1;
-      const start = Math.max(0, Math.min(last, Number.isInteger(from) ? from : 0));
-      const end = Math.max(start, Math.min(last, Number.isInteger(to) ? to : last));
-      return [start, end];
-    },
-    copyOf(document) {
-      const buffer = document.saveToBuffer('compress,garbage=4');
-      const bytes = new Uint8Array(buffer.asUint8Array());
-      buffer.destroy();
-      return bytes;
-    },
-    glyphs(text, size) {
-      let hex = '', width = 0;
-      for (const character of text) {
-        const glyph = this.font.encodeCharacter(character);
-        if (!glyph && character.trim()) throw Error('제공 글꼴에 없는 문자가 있습니다: ' + character);
-        hex += glyph.toString(16).padStart(4, '0');
-        width += this.font.advanceGlyph(glyph) * size;
-      }
-      return {hex, width};
     },
     // Give the page its own resource dictionary (copying inherited entries) and return a named sub-dictionary.
     pageResources(pageObject, group) {
@@ -85,7 +62,7 @@ export function installPageTools(Engine, mupdf, tagOf) {
         const map = output.newGraftMap();
         for (const index of pages) map.graftPage(-1, this.doc, index);
         map.destroy();
-        return this.copyOf(output);
+        return this.compact(output);
       } finally { output.destroy(); }
     },
     splitEvery(count) {
@@ -116,82 +93,6 @@ export function installPageTools(Engine, mupdf, tagOf) {
           return {...this.info(), inserted:wanted.length};
         } finally { source.destroy(); }
       }, 'assemble');
-    },
-
-    // ---- header and footer --------------------------------------------------------------------
-    // Tokens: {page} {pages} {date} {file}. A band replaces the one this app added earlier on the same pages.
-    runningText({band = 'footer', left = '', center = '', right = '', size = 10, from, to, skipFirst = false, color = '#333333'}) {
-      return this.operation(band === 'header' ? '머리말' : '꼬리말', () => {
-        const [start, end] = this.range(from, to), total = this.doc.countPages();
-        const points = Math.max(6, Math.min(36, Number(size) || 10));
-        const today = new Date().toISOString().slice(0, 10), file = this.name.replace(/\.pdf$/i, '');
-        const fill = (template, index) => String(template || '').replaceAll('{page}', index + 1).replaceAll('{pages}', total).replaceAll('{date}', today).replaceAll('{file}', file).slice(0, 200);
-        for (let index = start; index <= end; index++) {
-          const page = this.page(index);
-          try {
-            // Deleting changes the page's annotation list, so look the next match up afresh each time.
-            for (;;) {
-              const old = page.getAnnotations().find(annotation => { const tag = tagOf(annotation); return tag?.kind === 'running' && tag.band === band; });
-              if (!old) break;
-              page.deleteAnnotation(old);
-            }
-            if (skipFirst && index === start) { page.update(); continue; }
-            const bounds = page.getBounds(), width = bounds[2] - bounds[0], height = bounds[3] - bounds[1];
-            const boxHeight = points * 1.3 + 8, y = band === 'header' ? 18 : height - 18 - boxHeight, margin = 36;
-            for (const [slot, template] of [['left', left], ['center', center], ['right', right]]) {
-              const text = fill(template, index);
-              if (!text.trim()) continue;
-              const textWidth = this.glyphs(text, points).width + 8;
-              const x = slot === 'left' ? margin : slot === 'right' ? width - margin - textWidth : (width - textWidth) / 2;
-              this.textAnnotation(page, {kind:'running', band, slot, rect:[x, y, x + textWidth, y + boxHeight], text, size:points, color});
-            }
-            page.update();
-          } finally { page.destroy(); }
-        }
-        return this.info();
-      });
-    },
-
-    // ---- watermark ----------------------------------------------------------------------------
-    // Drawn into the page content (under annotations) so it prints; streams are tagged for later removal.
-    watermark({text = '', size = 64, opacity = 0.18, angle = 45, color = '#808080', from, to, remove = false}) {
-      return this.operation(remove ? '워터마크 제거' : '워터마크', () => {
-        const [start, end] = this.range(from, to);
-        const label = String(text).slice(0, 80), points = Math.max(8, Math.min(300, Number(size) || 64));
-        const alpha = Math.max(0.02, Math.min(1, Number(opacity) || 0.18)), tint = hexToRgb(color).map(fixed).join(' ');
-        let changed = 0;
-        for (let index = start; index <= end; index++) {
-          const page = this.page(index);
-          try {
-            const pageObject = page.getObject();
-            const kept = this.contentStreams(pageObject).filter(stream => stream.get('LucidWatermark').isNull());
-            const streams = this.doc.newArray();
-            kept.forEach(stream => streams.push(stream));
-            if (!remove) {
-              if (!label.trim()) throw Error('워터마크 문구를 입력하세요.');
-              const fonts = this.pageResources(pageObject, 'Font');
-              fonts.entries.put('LucidWM', this.doc.addFont(this.font));
-              const states = this.doc.newDictionary(), previous = fonts.resources.get('ExtGState');
-              if (!previous.isNull()) previous.forEach((value, key) => states.put(key, value));
-              const state = this.doc.newDictionary();
-              state.put('ca', alpha); state.put('CA', alpha);
-              states.put('LucidWMGS', state);
-              fonts.resources.put('ExtGState', states);
-              const bounds = page.getBounds(), width = bounds[2] - bounds[0], height = bounds[3] - bounds[1];
-              const {hex, width:textWidth} = this.glyphs(label, points);
-              // Page space here is top-left based (y grows downwards); a positive angle tilts the text upwards.
-              const turn = -(Number(angle) || 0) * Math.PI / 180, cos = Math.cos(turn), sin = Math.sin(turn);
-              const x = width / 2 - textWidth / 2 * cos + points * 0.35 * sin, y = height / 2 - textWidth / 2 * sin + points * 0.35 * cos;
-              const base = mupdf.Matrix.invert(page.getTransform()).map(fixed).join(' ');
-              const content = `q ${base} cm /LucidWMGS gs ${tint} rg BT /LucidWM 1 Tf ${fixed(points * cos)} ${fixed(points * sin)} ${fixed(points * sin)} ${fixed(-points * cos)} ${fixed(x)} ${fixed(y)} Tm <${hex}> Tj ET Q\n`;
-              streams.push(this.doc.addStream(content, {LucidWatermark:true}));
-            }
-            if (!remove || kept.length !== this.contentStreams(pageObject).length) { pageObject.put('Contents', streams); changed++; }
-            page.update();
-          } finally { page.destroy(); }
-        }
-        return {...this.info(), changed};
-      }, 'edit');
     },
 
     // ---- bookmarks ----------------------------------------------------------------------------
@@ -255,9 +156,6 @@ export function installPageTools(Engine, mupdf, tagOf) {
     },
 
     // ---- clean-up -----------------------------------------------------------------------------
-    flattenAll() {
-      return this.operation('주석·양식 병합', () => { this.doc.bake(true, true); return this.info(); }, 'edit');
-    },
     clearInfo() {
       return this.operation('문서 정보 지우기', () => {
         for (const key of ['Title', 'Author', 'Subject', 'Keywords', 'Creator', 'Producer']) this.doc.setMetaData('info:' + key, '');
@@ -295,14 +193,24 @@ export function installPageTools(Engine, mupdf, tagOf) {
 
     // ---- attachments and comments -------------------------------------------------------------
     attachments() {
-      return Object.entries(this.doc.getEmbeddedFiles() || {}).map(([name, reference]) => {
+      const describe = (reference, name) => {
         let details = {};
         try { details = this.doc.getFilespecParams(reference) || {}; } catch {}
-        return {name, file:details.filename || name, type:details.mimetype || '', size:details.size || 0};
-      });
+        // The size is read here: the engine binding returns a wrong number for it.
+        const size = reference.get('EF')?.isDictionary() ? reference.get('EF', 'F', 'Params', 'Size') : null;
+        return {file:details.filename || name, type:details.mimetype || '', size:size?.isNumber() ? size.asNumber() : 0};
+      };
+      const list = Object.entries(this.doc.getEmbeddedFiles() || {}).map(([name, reference]) => ({name, ...describe(reference, name)}));
+      for (let index = 0; index < this.doc.countPages(); index++) {   // files pinned to a page
+        const page = this.page(index);
+        try { page.getAnnotations().forEach((annotation, id) => { if (annotation.getType() === 'FileAttachment') { const file = annotation.getFileSpec(); if (file) list.push({name:{page:index, id}, page:index, ...describe(file, annotation.getContents() || '첨부 파일')}); } }); } finally { page.destroy(); }
+      }
+      return list;
     },
     attachmentBytes(name) {
-      const reference = (this.doc.getEmbeddedFiles() || {})[name];
+      let reference = null;
+      if (typeof name === 'object') { const page = this.page(name.page); try { reference = page.getAnnotations()[name.id]?.getFileSpec(); } finally { page.destroy(); } }
+      else reference = (this.doc.getEmbeddedFiles() || {})[name];
       if (!reference) throw Error('첨부 파일을 찾지 못했습니다.');
       const buffer = this.doc.getEmbeddedFileContents(reference);
       if (!buffer) throw Error('첨부 파일 내용을 읽지 못했습니다.');
