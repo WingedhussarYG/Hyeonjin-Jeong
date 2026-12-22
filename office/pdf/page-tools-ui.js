@@ -1,5 +1,7 @@
 // Writer PDF page tools: menu entries and dialogs for the operations in page-tools.js.
 // installPageToolsUI(editor) adds them to the "페이지 관리" menu and returns the handler for those entries.
+import {bandDialog, watermarkDialog, removeWatermarks} from './marks-ui.js';
+
 const escapeText = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 const byId = id => document.getElementById(id);
 
@@ -10,8 +12,11 @@ const MENU = [
   ['insert', '다른 PDF에서 페이지 넣기…'],
   ['images-in', '이미지를 페이지로 추가…'],
   ['images-out', '페이지를 이미지로 저장…'],
-  ['running', '머리말 · 꼬리말…'],
-  ['watermark', '워터마크…'],
+  ['header', '머리말…'],
+  ['footer', '꼬리말…'],
+  ['watermark', '워터마크 삽입…'],
+  ['watermark-edit', '워터마크 편집…'],
+  ['watermark-remove', '워터마크 삭제'],
   ['bookmarks', '책갈피…'],
   ['find-redact', '문구 찾아 지우기…'],
   ['comments', '주석 목록…'],
@@ -200,40 +205,11 @@ export function installPageToolsUI(editor) {
       if (files.length === 1) editor.host.download(files[0].bytes, files[0].name, 'image/' + choice.format);
       else editor.host.download(zipFiles(files), `${stem()}_이미지.zip`, 'application/zip');
     },
-    async running() {
-      const slots = band => ['left', 'center', 'right'].map((slot, at) => field(['왼쪽', '가운데', '오른쪽'][at], `<input id="pdf-run-${band}-${slot}" type="text">`)).join('');
-      const choice = await editor.host.form('머리말 · 꼬리말', '<p class="muted">쓸 수 있는 기호: {page} 쪽 번호 · {pages} 전체 쪽수 · {date} 오늘 날짜 · {file} 파일 이름. 비워 둔 칸은 넣지 않으며, 이 프로그램으로 넣었던 같은 줄은 교체됩니다.</p>' +
-        '<strong>머리말</strong>' + slots('header') + '<strong>꼬리말</strong>' + slots('footer') +
-        field('글자 크기 (pt)', '<input id="pdf-run-size" type="number" min="6" max="36" value="10">') +
-        field(`적용할 쪽 (예: 2-${total()})`, `<input id="pdf-tool-range" type="text" value="${all()}">`) +
-        '<label class="field"><span><input id="pdf-run-skip" type="checkbox"> 범위의 첫 쪽은 건너뛰기</span></label>',
-        () => ({bands:Object.fromEntries(['header', 'footer'].map(band => [band, Object.fromEntries(['left', 'center', 'right'].map(slot => [slot, byId(`pdf-run-${band}-${slot}`).value]))])),
-          size:Number(byId('pdf-run-size').value), range:byId('pdf-tool-range').value, skipFirst:byId('pdf-run-skip').checked}));
-      const pages = parsePages(choice.range, total());
-      const from = Math.min(...pages), to = Math.max(...pages);
-      let applied = 0;
-      for (const band of ['header', 'footer']) {
-        const texts = choice.bands[band];
-        if (!Object.values(texts).some(text => text.trim())) continue;
-        await apply('runningText', {band, ...texts, size:choice.size, from, to, skipFirst:choice.skipFirst});
-        applied++;
-      }
-      if (!applied) throw Error('머리말이나 꼬리말에 넣을 내용을 입력하세요.');
-    },
-    async watermark() {
-      const choice = await editor.host.form('워터마크', field('문구', '<input id="pdf-wm-text" type="text" value="대외비" maxlength="80">') +
-        field('글자 크기 (pt)', '<input id="pdf-wm-size" type="number" min="8" max="300" value="64">') +
-        field('기울기 (도)', '<input id="pdf-wm-angle" type="number" min="-90" max="90" value="45">') +
-        field('불투명도 (%)', '<input id="pdf-wm-opacity" type="number" min="2" max="100" value="18">') +
-        field('색', '<input id="pdf-wm-color" type="color" value="#808080">') +
-        field('적용할 쪽', `<input id="pdf-tool-range" type="text" value="${all()}">`) +
-        '<label class="field"><span><input id="pdf-wm-remove" type="checkbox"> 이 프로그램으로 넣은 워터마크 지우기</span></label>',
-        () => ({text:byId('pdf-wm-text').value, size:Number(byId('pdf-wm-size').value), angle:Number(byId('pdf-wm-angle').value), opacity:Number(byId('pdf-wm-opacity').value) / 100,
-          color:byId('pdf-wm-color').value, range:byId('pdf-tool-range').value, remove:byId('pdf-wm-remove').checked}));
-      const pages = parsePages(choice.range, total());
-      const info = await apply('watermark', {...choice, from:Math.min(...pages), to:Math.max(...pages)});
-      editor.host.toast(choice.remove ? `${info.changed}쪽에서 워터마크를 지웠습니다.` : `${info.changed}쪽에 워터마크를 넣었습니다.`);
-    },
+    header() { return bandDialog(editor, 'header'); },
+    footer() { return bandDialog(editor, 'footer'); },
+    watermark() { return watermarkDialog(editor); },
+    'watermark-edit'() { return watermarkDialog(editor, true); },
+    'watermark-remove'() { return removeWatermarks(editor); },
     async bookmarks() {
       const outline = await editor.call('outline');
       const rows = (items, depth, top) => items.map((item, index) => `<tr><td style="padding-left:${6 + depth * 16}px">${escapeText(item.title)}</td><td>${item.page === null ? '' : item.page + 1}</td><td>` +

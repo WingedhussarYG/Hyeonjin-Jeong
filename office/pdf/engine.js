@@ -1,6 +1,8 @@
 import * as mupdf from '../vendor/mupdf/mupdf.js';
 import {manuscriptPages} from '../manuscript.js';
 import {installPageTools} from './page-tools.js';
+import {installMarks} from './marks.js';
+import {extractFace} from './font-face.js';
 
 const identity=[1,0,0,1,0,0];
 const rgb=value=>Array.isArray(value)?value:(value||'#172333').replace('#','').match(/../g).map(x=>parseInt(x,16)/255);
@@ -9,15 +11,15 @@ function metadata(annot){try{return JSON.parse(annot.getObject().get('Lucid').as
 function rawRect(r){return [Math.min(r[0],r[2]),Math.min(r[1],r[3]),Math.max(r[0],r[2]),Math.max(r[1],r[3])]}
 
 export class PDFEngine {
- constructor(){this.doc=null;this.font=null;this.name='빈 문서.pdf';this.encrypted=false;this.modified=false}
- setFont(bytes){this.font?.destroy();this.font=new mupdf.Font('NanumGothic',bytes)}
+ constructor(){this.doc=null;this.font=null;this.name='빈 문서.pdf';this.encrypted=false;this.password='';this.modified=false}
+ setFont(bytes){this.font?.destroy();this.font=new mupdf.Font('NanumGothic',bytes);this.fontMetrics=extractFace(bytes).metrics}
  open(bytes,name,password=''){
   const next=new mupdf.PDFDocument(bytes);
   const encrypted=!next.getTrailer().get('Encrypt').isNull();
   if(next.needsPassword()&&!next.authenticatePassword(password)){next.destroy();throw Error('PASSWORD_REQUIRED')}
-  next.disableJS();this.doc?.destroy();this.doc=next;this.name=name;this.encrypted=encrypted;this.modified=false;next.enableJournal();return this.info();
+  next.disableJS();this.doc?.destroy();this.doc=next;this.name=name;this.encrypted=encrypted;this.password=password;this.modified=false;next.enableJournal();return this.info();
  }
- create(){this.doc?.destroy();this.doc=new mupdf.PDFDocument();this.doc.insertPage(-1,this.doc.addPage([0,0,595.28,841.89],0,{},''));this.doc.enableJournal();this.name='빈 문서.pdf';this.encrypted=false;this.modified=false;return this.info()}
+ create(){this.doc?.destroy();this.doc=new mupdf.PDFDocument();this.doc.insertPage(-1,this.doc.addPage([0,0,595.28,841.89],0,{},''));this.doc.enableJournal();this.name='빈 문서.pdf';this.encrypted=false;this.password='';this.modified=false;return this.info()}
  info(){return {name:this.name,pages:this.doc.countPages(),encrypted:this.encrypted,modified:this.modified,permissions:Object.fromEntries(['edit','annotate','copy','assemble','form','print'].map(p=>[p,this.doc.hasPermission(p)])),undo:!this.inOperation&&this.doc.canUndo(),redo:!this.inOperation&&this.doc.canRedo()}}
  page(index){if(!Number.isInteger(index)||index<0||index>=this.doc.countPages())throw Error('잘못된 페이지입니다.');return this.doc.loadPage(index)}
  operation(label,fn,permission='annotate'){
@@ -107,6 +109,22 @@ export class PDFEngine {
    const buffer=doc.saveToBuffer('compress,garbage=4'),bytes=new Uint8Array(buffer.asUint8Array());buffer.destroy();return bytes;
   }finally{doc.destroy();this.doc=original;this.modified=modified;this.encrypted=encrypted}
  }
- export(security={}){const options={compress:true,garbage:4,encrypt:'keep'};if(security.password){if(new TextEncoder().encode(security.password).length>127)throw Error('PDF 암호는 UTF-8 기준 127바이트 이하여야 합니다.');options.encrypt='aes-256';options['user-password']=security.password;options['owner-password']=security.ownerPassword||security.password;options.permissions=-4;}const buffer=this.doc.saveToBuffer(options);const bytes=new Uint8Array(buffer.asUint8Array());buffer.destroy();const check=new mupdf.PDFDocument(bytes);try{if(check.needsPassword()&&security.password&&!check.authenticatePassword(security.password))throw Error('PDF 암호 검증에 실패했습니다.');if(!check.needsPassword()&&check.countPages()!==this.doc.countPages())throw Error('PDF 재열기 검사에 실패했습니다.')}finally{check.destroy()}return bytes}
+ // Saving with garbage collection renumbers a document's objects. Doing that to the open document breaks its undo history
+ // and can lose recently added content, so the open document is written out as it is and the copy is what gets compacted.
+ compact(document,options={},password=''){
+  const save=(target,settings)=>{const buffer=target.saveToBuffer(settings);try{return new Uint8Array(buffer.asUint8Array())}finally{buffer.destroy()}};
+  const copy=new mupdf.PDFDocument(save(document,{encrypt:'keep'}));
+  try{if(copy.needsPassword()&&!copy.authenticatePassword(password))throw Error('PDF 암호를 다시 확인하지 못했습니다. 문서를 다시 열어 주세요.');return save(copy,{compress:true,garbage:4,encrypt:'keep',...options})}finally{copy.destroy()}
+ }
+ export(security={}){
+  const options={},limit=value=>{if(new TextEncoder().encode(value).length>127)throw Error('PDF 암호는 UTF-8 기준 127바이트 이하여야 합니다.');return value};
+  if(security.removePassword)options.encrypt='none';
+  else if(security.password||security.ownerPassword){options.encrypt=security.method||'aes-256';options['user-password']=limit(security.password||'');options['owner-password']=limit(security.ownerPassword||security.password);options.permissions=security.permissions??-4}
+  const bytes=this.compact(this.doc,options,this.password);
+  const check=new mupdf.PDFDocument(bytes);
+  try{const locked=check.needsPassword(),key=security.password||security.ownerPassword||(security.removePassword?'':this.password);if(locked&&!check.authenticatePassword(key||''))throw Error('PDF 암호 검증에 실패했습니다.');if(check.countPages()!==this.doc.countPages())throw Error('PDF 재열기 검사에 실패했습니다.')}finally{check.destroy()}
+  return bytes;
+ }
 }
 installPageTools(PDFEngine,mupdf,metadata);
+installMarks(PDFEngine,mupdf,metadata);
