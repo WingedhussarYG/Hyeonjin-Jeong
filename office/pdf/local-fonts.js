@@ -66,7 +66,7 @@ export function fontPicker(holder, fonts, {value = null, onchange = () => {}, on
   const select = holder.querySelector('select'), note = holder.querySelector('.pdf-font-note');
   let current = value ?? fonts.preferred, touched = value !== null;
   const draw = () => {
-    const group = (label, list) => list.length ? `<optgroup label="${label}">${list.map(entry => `<option value="${escapeText(entry.key)}">${escapeText(entry.label)}</option>`).join('')}</optgroup>` : '';
+    const group = (label, list) => list.length ? `<optgroup label="${label}">${list.map(entry => `<option translate="no" value="${escapeText(entry.key)}">${escapeText(entry.label)}</option>`).join('')}</optgroup>` : '';
     select.innerHTML = group('이 컴퓨터의 글꼴', fonts.installed) + group('글꼴 파일', fonts.files) + group('내장 글꼴', bundled) + '<option value="+file">글꼴 파일 불러오기…</option>';
     if (!fonts.find(current)) current = fonts.preferred;
     select.value = current;

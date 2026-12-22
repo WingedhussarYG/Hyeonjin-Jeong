@@ -3,7 +3,7 @@
 // They are added to PDFEngine so the worker can call them like the built-in operations.
 
 export const pageToolMethods = ['arrange', 'extractPages', 'splitEvery', 'insertPages',
-  'outline', 'addBookmark', 'removeBookmark', 'pageImage', 'imagePages', 'flattenAll', 'clearInfo', 'redactText',
+  'outline', 'addBookmark', 'removeBookmark', 'pageImage', 'imagePages', 'clearInfo', 'redactText',
   'attachments', 'attachmentBytes', 'comments'];
 
 const A4 = [595.28, 841.89];
@@ -156,9 +156,6 @@ export function installPageTools(Engine, mupdf, tagOf) {
     },
 
     // ---- clean-up -----------------------------------------------------------------------------
-    flattenAll() {
-      return this.operation('주석·양식 병합', () => { this.doc.bake(true, true); return this.info(); }, 'edit');
-    },
     clearInfo() {
       return this.operation('문서 정보 지우기', () => {
         for (const key of ['Title', 'Author', 'Subject', 'Keywords', 'Creator', 'Producer']) this.doc.setMetaData('info:' + key, '');
@@ -199,7 +196,9 @@ export function installPageTools(Engine, mupdf, tagOf) {
       const describe = (reference, name) => {
         let details = {};
         try { details = this.doc.getFilespecParams(reference) || {}; } catch {}
-        return {file:details.filename || name, type:details.mimetype || '', size:details.size || 0};
+        // The size is read here: the engine binding returns a wrong number for it.
+        const size = reference.get('EF')?.isDictionary() ? reference.get('EF', 'F', 'Params', 'Size') : null;
+        return {file:details.filename || name, type:details.mimetype || '', size:size?.isNumber() ? size.asNumber() : 0};
       };
       const list = Object.entries(this.doc.getEmbeddedFiles() || {}).map(([name, reference]) => ({name, ...describe(reference, name)}));
       for (let index = 0; index < this.doc.countPages(); index++) {   // files pinned to a page

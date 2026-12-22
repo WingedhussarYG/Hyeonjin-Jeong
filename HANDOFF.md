@@ -66,6 +66,7 @@ python3 scripts/build.py all        # 전부 + SHA256SUMS.txt
 
 ```bash
 node scripts/test-pdf-tools.mjs     # Writer PDF 페이지 도구 (실제 MuPDF 엔진)
+node scripts/test-pdf-extras.mjs    # Writer PDF 링크 · 첨부 · 주석 · 양식 · 개인정보 · 암호 · 용량
 node scripts/test-pdf-reader.mjs    # PDF 읽기 · 암호 · 원고지
 node scripts/check-pdf.mjs
 node scripts/test-cut-model.mjs     # Cut 편집 함수
@@ -79,7 +80,7 @@ node scripts/test-cloud.mjs         # 클라우드 작업공간 (node:sqlite)
 ## 6. 프로그램별 수정 안내
 
 - **런처** `apps/shell/launcher.js`: 읽기 쉬운 단일 모듈입니다. 화면 글자가 다른 언어로 잘못 번역되면 그 요소에 `translate:'no'`를 줍니다.
-- **Writer** `office/app.js`(HWP), `office/workspace.js` · `office/tools.js`(공통), `office/pdf/`(PDF). PDF 명령을 추가하려면 ① `pdf/page-tools.js`에 엔진 메서드를 쓰고 `pageToolMethods`에 이름을 넣고 ② `pdf/page-tools-ui.js`의 `MENU`와 `tools`에 화면을 붙입니다.
+- **Writer** `office/app.js`(HWP), `office/workspace.js` · `office/tools.js`(공통), `office/pdf/`(PDF). PDF 명령을 추가하려면 ① `pdf/page-tools.js`에 엔진 메서드를 쓰고 `pageToolMethods`에 이름을 넣고 ② `pdf/page-tools-ui.js`의 `MENU`와 `tools`에 화면을 붙입니다. `pdf/marks.js` · `marks-ui.js`는 머리말 · 꼬리말 · 워터마크(ezPDF Editor 3.0과 같은 배치 계산과 표시 태그), `pdf/extras.js` · `extras-ui.js`는 그 밖의 도구, `pdf/local-fonts.js`는 설치된 글꼴(Local Font Access)과 글꼴 파일입니다. 열린 문서를 `garbage` 옵션으로 직접 저장하면 실행 취소 기록이 깨지므로 저장은 반드시 `engine.compact()`를 거칩니다. 글꼴 이름과 문서에서 온 글자를 화면에 낼 때는 `translate="no"`를 붙입니다.
 - **Writer 툴바 아이콘** `scripts/make-writer-toolbar.py`가 `office/rhwp/images/lucid-toolbar.svg`, `lucid-toolbar-dark.svg`, `office/rhwp/lucid-toolbar.css`를 만듭니다. 아이콘을 고치거나 더할 때는 이 스크립트의 `ICONS` · `CELLS` · `EXTRA`를 고치고 다시 실행한 뒤, `office/rhwp/sw.js`의 두 SVG 리비전(MD5)을 갱신합니다. rhwp 원본에 들어 있던 아이콘 스프라이트는 쓰지 않습니다. rhwp를 업데이트할 때 `images/icon_small_ko*.svg`가 다시 들어오지 않게 하고, 새 `index-*.css`의 `--ui-icon-sprite-url`을 `lucid-toolbar*.svg`로 바꿔 둡니다.
 - **라이선스 고지** 전체 목록은 `licenses/THIRD-PARTY-NOTICES.md`입니다. Stage · Board 번들의 제3자 고지는 `apps/stage/stage.js.LEGAL.txt`, `apps/board/board.js.LEGAL.txt`(번들 첫 줄이 이 파일을 가리킴), Office는 `office/THIRD-PARTY-NOTICES.txt`와 `office/sources/README.txt`입니다. 구성 요소나 버전을 바꾸면 이 파일들을 함께 고칩니다. `build.py all`은 FFmpeg 6.1.1 · MuPDF 1.28.1 소스를 `dist/Third-Party-Source-*`로 복사하고 릴리스에 함께 올립니다.
 - **Calc · Impress** 리본은 `office/office/commands.js`. 항목 값이 이름만 있으면 LibreOffice 명령(`.uno:이름`), `@이름`이면 `features.js`/`studio-tools.js`의 같은 이름 메서드, `#이름`이면 `tools.js`입니다. 엔진 쪽 명령은 `office/office/thread.js`와 `extended.js`의 `switch`에 추가합니다.

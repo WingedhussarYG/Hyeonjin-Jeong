@@ -27,6 +27,7 @@ jobs:
       - name: Tests
         run: |
           node scripts/test-pdf-tools.mjs
+          node scripts/test-pdf-extras.mjs
           node scripts/test-pdf-reader.mjs
           node scripts/test-cut-model.mjs
           python3 scripts/check-launcher-languages.py

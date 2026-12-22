@@ -105,7 +105,7 @@ export async function bandDialog(editor, band) {
   const html = `<div class="pdf-marks"><fieldset class="wide"><legend>${word} 위치</legend><div class="slots">${SLOTS.map(slot => `<input data-slot="${slot}" type="text" maxlength="500" aria-label="${word} ${SLOT_NAME[slot]}" title="%d는 페이지 번호, 두 번째 %d는 전체 페이지 수로 바뀝니다." placeholder="${SLOT_NAME[slot]}${known.present.includes(slot) && !state[slot].saved ? ' (넣어 둔 내용 유지)' : ''}">`).join('')}</div></fieldset>
     <div class="stack"><fieldset><legend>스타일</legend>
       <div class="line"><span>날짜 :</span><select data-pick="date" aria-label="날짜 형식"><option value=""></option>${DATES.map(value => `<option>${value}</option>`).join('')}</select><button type="button" data-add="date">추가</button></div>
-      <div class="line"><span>페이지 번호 :</span><select data-pick="number" aria-label="페이지 번호 형식"><option value=""></option>${NUMBERS.map(([label, value]) => `<option value="${value}">${label}</option>`).join('')}</select><button type="button" data-add="number">추가</button></div>
+      <div class="line"><span>페이지 번호 :</span><select data-pick="number" aria-label="페이지 번호 형식"><option value=""></option>${NUMBERS.map(([label, value]) => `<option translate="no" value="${value}">${label}</option>`).join('')}</select><button type="button" data-add="number">추가</button></div>
       <div class="line"><span>시작 페이지 번호 :</span><input data-field="start" type="number" min="0" step="1" style="width:104px" aria-label="시작 페이지 번호"></div></fieldset>
     <fieldset><legend>글꼴</legend><div class="line" style="grid-template-columns:48px 1fr"><span>폰트 :</span><div data-font></div><span>크기 :</span>${comboHTML('size', SIZES, '글자 크기')}</div></fieldset>
     ${rangeHTML(total)}
@@ -176,6 +176,7 @@ export async function bandDialog(editor, band) {
   const slots = await done;
   await fonts.ensure(Object.values(slots).map(slot => slot?.font));
   const info = await editor.call('setBand', {band, slots});
+  editor.side.changed();
   await editor.refresh();
   editor.host.changed();
   editor.host.toast(Object.values(slots).some(Boolean) ? `${info.changed}쪽에 ${word}을 적용했습니다.` : `${word}을 삭제했습니다.`);
@@ -190,7 +191,7 @@ export async function watermarkDialog(editor, editing = false) {
   if (editing && !list.length) throw Error('편집할 워터마크가 없습니다. 먼저 워터마크를 삽입하세요.');
   let state = {...freshWatermark(fonts), ...list[0]}, bytes = null, fileName = '';
   const select = (name, options, label) => `<select data-set="${name}" aria-label="${label}">${options.map(([value, text]) => `<option value="${value}">${text}</option>`).join('')}</select>`;
-  const html = `<div class="pdf-marks"><div class="wide" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><label>워터마크 : <select id="pdf-wm-list" ${editing ? '' : 'disabled'}>${list.map((item, at) => `<option value="${at}">${escapeText(nameOf(item, at))}</option>`).join('')}</select></label>
+  const html = `<div class="pdf-marks"><div class="wide" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><label>워터마크 : <select id="pdf-wm-list" ${editing ? '' : 'disabled'}>${list.map((item, at) => `<option translate="no" value="${at}">${escapeText(nameOf(item, at))}</option>`).join('')}</select></label>
       <label title="화면으로 볼 때 워터마크를 표시합니다."><input data-check="view" type="checkbox"> 문서 배경에 삽입</label><label title="인쇄할 때 워터마크를 함께 출력합니다."><input data-check="print" type="checkbox"> 출력물에 삽입</label></div>
     <div class="stack"><fieldset><legend>선택</legend><div class="choices"><label><input type="radio" name="pdf-wm-type" value="text"> 텍스트</label><label><input type="radio" name="pdf-wm-type" value="image"> 이미지</label></div>
       <textarea data-set="text" rows="3" maxlength="2000" aria-label="워터마크 문구" style="width:100%;margin-bottom:8px"></textarea>
@@ -261,6 +262,7 @@ export async function watermarkDialog(editor, editing = false) {
   const {foreign, ...wanted} = settings;
   if (wanted.type === 'text') await fonts.ensure([wanted.font]);
   const info = await editor.call('setWatermark', {...wanted, fontName:fonts.find(wanted.font)?.label || ''}, bytes);
+  editor.side.changed();
   await editor.refresh();
   editor.host.changed();
   editor.host.toast(`${info.changed}쪽에 워터마크를 ${editing ? '고쳤습니다' : '넣었습니다'}.`);
@@ -269,9 +271,10 @@ export async function watermarkDialog(editor, editing = false) {
 export async function removeWatermarks(editor) {
   const list = await editor.call('watermarkList');
   if (!list.length) throw Error('삭제할 워터마크가 없습니다.');
-  const choice = list.length === 1 ? 'all' : await editor.host.form('워터마크 삭제', `<label class="field">삭제할 워터마크<select id="pdf-wm-drop"><option value="all">모든 워터마크</option>${list.map((item, at) => `<option value="${at}">${escapeText(nameOf(item, at))}</option>`).join('')}</select></label>`, () => document.getElementById('pdf-wm-drop').value);
+  const choice = list.length === 1 ? 'all' : await editor.host.form('워터마크 삭제', `<label class="field">삭제할 워터마크<select id="pdf-wm-drop"><option value="all">모든 워터마크</option>${list.map((item, at) => `<option translate="no" value="${at}">${escapeText(nameOf(item, at))}</option>`).join('')}</select></label>`, () => document.getElementById('pdf-wm-drop').value);
   if (choice === 'all' && !confirm('모든 워터마크를 삭제하시겠습니까?')) return;
   const info = await editor.call('removeWatermarks', choice === 'all' ? null : [list[Number(choice)].id]);
+  editor.side.changed();
   await editor.refresh();
   editor.host.changed();
   editor.host.toast(`${info.changed}쪽에서 워터마크를 지웠습니다.`);

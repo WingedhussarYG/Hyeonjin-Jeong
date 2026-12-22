@@ -17,10 +17,12 @@ export class PDFEngine {
  open(bytes,name,password=''){
   const next=new mupdf.PDFDocument(bytes);
   const encrypted=!next.getTrailer().get('Encrypt').isNull();
-  if(next.needsPassword()&&!next.authenticatePassword(password)){next.destroy();throw Error('PASSWORD_REQUIRED')}
-  next.disableJS();this.doc?.destroy();this.doc=next;this.name=name;this.encrypted=encrypted;this.password=password;this.modified=false;this.prepareLayers();next.enableJournal();return this.info();
+  const locked=next.needsPassword(),access=encrypted?next.authenticatePassword(password):4;if(locked&&!access){next.destroy();throw Error('PASSWORD_REQUIRED')}
+  next.disableJS();this.doc?.destroy();this.doc=next;this.name=name;this.encrypted=encrypted;this.owner=!!(access&4);this.password=password;this.modified=false;this.prepareLayers();next.enableJournal();return this.info();
  }
- create(){this.doc?.destroy();this.doc=new mupdf.PDFDocument();this.doc.insertPage(-1,this.doc.addPage([0,0,595.28,841.89],0,{},''));this.prepareLayers();this.doc.enableJournal();this.name='빈 문서.pdf';this.encrypted=false;this.password='';this.modified=false;return this.info()}
+ create(){this.doc?.destroy();this.doc=new mupdf.PDFDocument();this.doc.insertPage(-1,this.doc.addPage([0,0,595.28,841.89],0,{},''));this.prepareLayers();this.doc.enableJournal();this.name='빈 문서.pdf';this.encrypted=false;this.owner=true;this.password='';this.modified=false;return this.info()}
+ // Changing or removing protection takes the permission password of the document.
+ unlock(password){const access=this.doc.authenticatePassword(password);if(access)this.password=password;else this.doc.authenticatePassword(this.password);if(!(access&4))throw Error('권한 암호가 맞지 않습니다.');this.owner=true;return this.info()}
  info(){return {name:this.name,pages:this.doc.countPages(),encrypted:this.encrypted,modified:this.modified,permissions:Object.fromEntries(['edit','annotate','copy','assemble','form','print'].map(p=>[p,this.doc.hasPermission(p)])),undo:!this.inOperation&&this.doc.canUndo(),redo:!this.inOperation&&this.doc.canRedo()}}
  page(index){if(!Number.isInteger(index)||index<0||index>=this.doc.countPages())throw Error('잘못된 페이지입니다.');return this.doc.loadPage(index)}
  operation(label,fn,permission='annotate'){
@@ -29,7 +31,9 @@ export class PDFEngine {
  }
  render(index,scale=1.3,{hideAnnotations=false}={}){
   const page=this.page(index);try{const bounds=page.getBounds(),w=bounds[2]-bounds[0],h=bounds[3]-bounds[1];scale=Math.min(scale,Math.sqrt(18000000/(w*h)));
-   let pix;if(!hideAnnotations)pix=page.toPixmap([scale,0,0,scale,0,0],mupdf.ColorSpace.DeviceRGB,true,true);else{pix=new mupdf.Pixmap(mupdf.ColorSpace.DeviceRGB,[0,0,Math.ceil(w*scale),Math.ceil(h*scale)],true);pix.clear(255);const device=new mupdf.DrawDevice(identity,pix),matrix=[scale,0,0,scale,-bounds[0]*scale,-bounds[1]*scale];page.runPageContents(device,matrix);page.runPageWidgets(device,matrix);device.close();device.destroy()}
+   const pix=new mupdf.Pixmap(mupdf.ColorSpace.DeviceRGB,[0,0,Math.max(1,Math.round(w*scale)),Math.max(1,Math.round(h*scale))],true);
+   // Painted on white: highlighters and watermarks multiply with what is below them, which goes muddy on a transparent page.
+   pix.clear(255);const device=new mupdf.DrawDevice(identity,pix),matrix=[scale,0,0,scale,-bounds[0]*scale,-bounds[1]*scale];if(hideAnnotations){page.runPageContents(device,matrix);page.runPageWidgets(device,matrix)}else page.run(device,matrix);device.close();device.destroy();
    const pixels=new Uint8ClampedArray(pix.getPixels());const result={pixels,width:pix.getWidth(),height:pix.getHeight(),bounds,scale,lines:this.lines(page),links:this.links(page),annotations:hideAnnotations?[]:this.annotations(page),fields:page.getWidgets().filter(f=>!f.isPushButton()).map(f=>f.getBounds())};pix.destroy();return result;
   }finally{page.destroy()}
  }
@@ -53,7 +57,7 @@ export class PDFEngine {
  }
  // Draw an annotation from content written with the origin at its lower left corner, upright on turned pages too.
  drawAppearance(page,a,width,height,used,content){
-  const turn=((page.getObject().getInheritable('Rotate').asNumber()%360)+360)%360,fonts=this.embedFonts(used),names={};for(const key of used.keys())names[key]='F'+Object.keys(names).length;
+  const turn=((page.getObject().getInheritable('Rotate').asNumber()%360)+360)%360,shared=this.fontPool&&[...used].every(([key,codes])=>[...codes.keys()].every(code=>this.fontPool.used.get(key)?.has(code)))?this.fontPool.references:null,fonts=shared||this.embedFonts(used),names={};for(const key of used.keys())names[key]='F'+Object.keys(names).length;
   const matrix={0:identity,90:[0,1,-1,0,0,0],180:[-1,0,0,-1,0,0],270:[0,-1,1,0,0,0]}[turn]||identity;
   const resources=this.doc.newDictionary(),list=this.doc.newDictionary();for(const [key,name] of Object.entries(names))list.put(name,fonts[key]);resources.put('Font',list);
   // The resources must already be a PDF object: converting them inside setAppearance overwrites the appearance name.
@@ -125,7 +129,7 @@ export class PDFEngine {
    p.createLink(marker,this.doc.formatLinkURI({type:'XYZ',page:targetIndex,x:40,y,zoom:0}));target.createLink([40,y,65,y+16],this.doc.formatLinkURI({type:'XYZ',page:index,x:point[0],y:point[1],zoom:0}));p.update();if(target!==p)target.update();return {...this.info(),targetPage:targetIndex};
   }finally{if(target!==p)target.destroy();p.destroy()}
  })}
- numbers({start=1,prefix='',position='bottom-center',from=0,to=this.doc.countPages()-1}){return this.operation('페이지 번호',()=>{for(let i=from;i<=Math.min(to,this.doc.countPages()-1);i++){const p=this.page(i);try{for(const a of [...p.getAnnotations()])if(metadata(a)?.kind==='number')p.deleteAnnotation(a);const b=p.getBounds(),w=b[2]-b[0],h=b[3]-b[1],y=position.startsWith('top')?20:h-34,x=position.endsWith('left')?28:position.endsWith('right')?w-92:w/2-30;this.textAnnotation(p,{kind:'number',rect:[x,y,x+90,y+22],text:prefix+(start+i-from),size:10,color:'#172333'})}finally{p.destroy()}}this.doc.setPageLabels(from,'D',prefix,start);return this.info()})}
+ numbers({start=1,prefix='',position='bottom-center',from=0,to=this.doc.countPages()-1}){return this.operation('페이지 번호',()=>{const used=new Map();for(let i=from;i<=to;i++)this.shape(prefix+(start+i-from),10,'',used);this.fontPool={used,references:this.embedFonts(used)};try{for(let i=from;i<=Math.min(to,this.doc.countPages()-1);i++){const p=this.page(i);try{for(const a of [...p.getAnnotations()])if(metadata(a)?.kind==='number')p.deleteAnnotation(a);const b=p.getBounds(),w=b[2]-b[0],h=b[3]-b[1],y=position.startsWith('top')?20:h-34,x=position.endsWith('left')?28:position.endsWith('right')?w-92:w/2-30;this.textAnnotation(p,{kind:'number',rect:[x,y,x+90,y+22],text:prefix+(start+i-from),size:10,color:'#172333'})}finally{p.destroy()}}}finally{this.fontPool=null}this.doc.setPageLabels(from,'D',prefix,start);return this.info()})}
  pageAction(index,action,args={}){return this.operation('페이지 '+action,()=>{if(action==='blank')this.doc.insertPage(index+1,this.doc.addPage([0,0,595.28,841.89],0,{},''));else if(action==='delete'){if(this.doc.countPages()===1)throw Error('마지막 페이지는 삭제할 수 없습니다.');this.doc.deletePage(index)}else if(action==='rotate'||action==='rotate-left'){const p=this.doc.findPage(index),angle=p.getInheritable('Rotate').asNumber();p.put('Rotate',(angle+(action==='rotate'?90:270))%360)}else if(action==='move'){const order=Array.from({length:this.doc.countPages()},(_,i)=>i);const [v]=order.splice(index,1);order.splice(args.to,0,v);this.doc.rearrangePages(order)}else if(action==='crop'){const p=this.page(index);p.setPageBox('CropBox',args.rect);p.destroy()}return this.info()},'assemble')}
  merge(bytes,password=''){return this.operation('PDF 병합',()=>{const source=new mupdf.PDFDocument(bytes);try{if(source.needsPassword()&&!source.authenticatePassword(password))throw Error('PASSWORD_REQUIRED');if(!source.hasPermission('assemble'))throw Error('병합 권한이 없는 문서입니다.');const map=this.doc.newGraftMap();for(let i=0;i<source.countPages();i++)map.graftPage(-1,source,i);map.destroy();return this.info()}finally{source.destroy()}},'assemble')}
  ocrLayer(index,lines){return this.operation('OCR 검색 텍스트 추가',()=>{
@@ -159,6 +163,7 @@ export class PDFEngine {
  }
  export(security={}){
   const options={},limit=value=>{if(new TextEncoder().encode(value).length>127)throw Error('PDF 암호는 UTF-8 기준 127바이트 이하여야 합니다.');return value};
+  if(!this.owner&&(security.removePassword||security.password||security.ownerPassword))throw Error('이 문서의 보안을 바꾸려면 권한 암호가 필요합니다. ‘문서 보안’에서 권한 암호를 확인하세요.');
   if(security.removePassword)options.encrypt='none';
   else if(security.password||security.ownerPassword){options.encrypt=security.method||'aes-256';options['user-password']=limit(security.password||'');options['owner-password']=limit(security.ownerPassword||security.password);options.permissions=security.permissions??-4}
   const bytes=this.compact(this.doc,options,this.password);

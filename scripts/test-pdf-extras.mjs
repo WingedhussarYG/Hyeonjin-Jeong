@@ -56,6 +56,13 @@ assert.ok(view(0).lines.some(line => line.text === '고침'));
 engine.add(0, {kind:'stamp', rect:[250, 300, 380, 350], text:'승인', color:'#c62828'});
 assert.ok(view(0).annotations.some(item => item.type === 'Stamp'));
 
+// highlighters show in their own colour
+{
+  engine.add(1, {kind:'area', rect:[10, 300, 110, 380], color:'#ffee00'});
+  const {pixels, width} = engine.render(1, 1), at = (340 * width + 60) * 4;
+  assert.ok(pixels[at] > 250 && pixels[at + 1] > 240 && pixels[at + 2] < 180 && pixels[at + 3] === 255, 'highlight colour ' + pixels.slice(at, at + 4));
+}
+
 // marks follow the text between the two points
 engine.add(0, {kind:'highlight', rect:[38, 55, 90, 75], points:[[41, 66], [80, 66]], color:'#ffee00'});
 engine.add(0, {kind:'rectangle', rect:[20, 200, 120, 260], color:'#ff0000', width:2});
@@ -109,6 +116,7 @@ engine.attachFile('자료.txt', 'text/plain', new TextEncoder().encode('둘째')
 engine.attachFile('핀.txt', 'text/plain', new TextEncoder().encode('핀 내용'), {page:0, point:[200, 200]});
 const files = engine.attachments();
 assert.equal(files.length, 3);
+for (const item of files) assert.equal(item.size, engine.attachmentBytes(item.name).length);
 assert.deepEqual(files.map(item => new TextDecoder().decode(engine.attachmentBytes(item.name))).sort(), ['둘째', '첨부 내용', '핀 내용'].sort());
 engine.removeAttachment(files[0].name);
 assert.equal(engine.attachments().length, 2);
@@ -141,6 +149,10 @@ for (const method of ['rc4-128', 'aes-128', 'aes-256']) {
   assert.equal(info.method, {'rc4-128':'RC4 128비트', 'aes-128':'AES 128비트', 'aes-256':'AES 256비트'}[method]);
   assert.equal(info.permissions.print, false);
   assert.ok(open(engine.export()).needsPassword(), 'keeps its password');
+  assert.throws(() => engine.export({removePassword:true}), /권한 암호/);
+  assert.throws(() => engine.unlock('user1'), /맞지 않습니다/);
+  engine.unlock('owner1');
+  assert.ok(!open(engine.export({removePassword:true})).needsPassword());
   engine.open(locked, 'x.pdf', 'owner1');
   assert.equal(engine.securityInfo().permissions.print, true);
   assert.ok(!open(engine.export({removePassword:true})).needsPassword());

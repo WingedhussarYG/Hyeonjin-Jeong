@@ -110,7 +110,7 @@ assert.throws(() => engine.redactText('zz-not-there'), /찾지 못했습니다/)
 engine.add(0, {kind:'comment', rect:[50, 50, 70, 70], text:'검토 메모', color:'#ffcc00'});
 assert.ok(engine.comments().some(c => c.text === '검토 메모' && c.page === 0));
 assert.ok(!engine.comments().some(c => c.kind === 'running'));
-engine.flattenAll();
+engine.flatten();
 assert.equal(engine.comments().length, 0);
 engine.setMetadata({Title:'비밀 제목', Author:'누군가'});
 engine.clearInfo();

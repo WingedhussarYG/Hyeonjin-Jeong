@@ -4,7 +4,7 @@
 export const extraMethods = ['duplicatePages', 'deletePages', 'rotatePages', 'replacePages', 'securityInfo',
   'addLink', 'updateLink', 'removeLink', 'attachFile', 'removeAttachment', 'setOutline',
   'annotationFile', 'importAnnotations', 'deleteAnnotations', 'alignAnnotations', 'flatten',
-  'formData', 'importFormData', 'resetForms', 'findPrivate', 'redactAreas', 'reduce', 'html', 'areaImage', 'printImage', 'layers', 'setLayer'];
+  'formData', 'importFormData', 'resetForms', 'findPrivate', 'redactAreas', 'reduce', 'html', 'areaImage', 'printImage', 'layers', 'setLayer', 'pageSizes', 'unlock'];
 
 const MARKUP_SKIP = new Set(['Link', 'Widget', 'Popup']);
 const GROUPS = {mark:['Highlight', 'Underline', 'StrikeOut', 'Squiggly'], comment:['Text'], draw:['Square', 'Circle', 'Line', 'Ink', 'Polygon', 'PolyLine'], text:['FreeText'], stamp:['Stamp']};
@@ -72,7 +72,7 @@ export function installExtras(Engine, mupdf, tagOf) {
         const version = encrypt.get('V').asNumber(), filter = version >= 4 ? encrypt.get('CF', 'StdCF', 'CFM') : null;
         method = version >= 5 ? 'AES 256비트' : filter?.isName() && filter.asName() === 'AESV2' ? 'AES 128비트' : `RC4 ${version === 1 ? 40 : encrypt.get('Length').isNumber() ? encrypt.get('Length').asNumber() : 128}비트`;
       }
-      return {encrypted:this.encrypted, method, permissions:this.info().permissions};
+      return {encrypted:this.encrypted, owner:this.owner, method, permissions:this.info().permissions};
     },
 
     // ---- links --------------------------------------------------------------------------------
@@ -531,6 +531,7 @@ export function installExtras(Engine, mupdf, tagOf) {
         return {id, name:counts.get(name) > 1 ? `${name} (${counts.get(name)})` : name, visible:this.doc.isLayerVisible(id)};
       });
     },
+    pageSizes() { return Array.from({length:this.doc.countPages()}, (_, index) => { const page = this.page(index); try { const b = page.getBounds(); return {width:b[2] - b[0], height:b[3] - b[1]}; } finally { page.destroy(); } }); },
     setLayer(id, visible) { this.doc.setLayerVisible(id, !!visible); return this.layers(); }
   };
   Object.assign(Engine.prototype, tools);
