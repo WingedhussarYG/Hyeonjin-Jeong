@@ -1,4 +1,4 @@
-# Lucid Studio 1.2.0
+# Lucid Studio 1.3.0
 
 런처 하나로 여는 무설치 통합 프로그램입니다. Windows · macOS · Linux 데스크톱판과 웹판이 같은 소스에서 만들어집니다.
 
@@ -18,14 +18,14 @@ AI 생성 기능은 들어 있지 않습니다. 모든 편집은 기기 안에�
 
 ## 받기
 
-[릴리스 페이지](https://github.com/WingedhussarYG/Hyeonjin-Jeong/releases/tag/lucid-studio-1.2.0)와 [웹 런처](https://wingedhussaryg.github.io/Hyeonjin-Jeong/)의 **다운로드** 화면에서 운영체제별 합본을 받습니다. 한 파일에 런처와 모든 프로그램이 들어 있습니다.
+[릴리스 페이지](https://github.com/WingedhussarYG/Hyeonjin-Jeong/releases/tag/lucid-studio-1.3.0)와 [웹 런처](https://wingedhussaryg.github.io/Hyeonjin-Jeong/)의 **다운로드** 화면에서 운영체제별 합본을 받습니다. 한 파일에 런처와 모든 프로그램이 들어 있습니다.
 
 | 운영체제 | 파일 | 실행 |
 | --- | --- | --- |
-| Windows 10 이상 (x64) | `Lucid-Studio-1.2.0-Windows-x64.zip` | 압축을 모두 풀고 `Lucid Studio.exe` |
-| macOS 13 이상 (Apple Silicon) | `Lucid-Studio-1.2.0-macOS-arm64.zip` | `Lucid Studio.app` 을 처음 한 번 Control-클릭 → 열기 |
-| macOS 13 이상 (Intel) | `Lucid-Studio-1.2.0-macOS-x64.zip` | 위와 같음 |
-| Linux (x64 / ARM64, glibc) | `Lucid-Studio-1.2.0-Linux-x64.zip`, `…-Linux-arm64.zip` | 폴더 안의 `./lucid-studio` |
+| Windows 10 이상 (x64) | `Lucid-Studio-1.3.0-Windows-x64.zip` | 압축을 모두 풀고 `Lucid Studio.exe` |
+| macOS 13 이상 (Apple Silicon) | `Lucid-Studio-1.3.0-macOS-arm64.zip` | `Lucid Studio.app` 을 처음 한 번 Control-클릭 → 열기 |
+| macOS 13 이상 (Intel) | `Lucid-Studio-1.3.0-macOS-x64.zip` | 위와 같음 |
+| Linux (x64 / ARM64, glibc) | `Lucid-Studio-1.3.0-Linux-x64.zip`, `…-Linux-arm64.zip` | 폴더 안의 `./lucid-studio` |
 
 서명 · 공증을 받지 않은 빌드입니다. Windows SmartScreen에서는 "추가 정보 → 실행", macOS에서 열리지 않으면 `xattr -cr "Lucid Studio.app"` 뒤 다시 여세요. 체크섬은 릴리스의 `SHA256SUMS.txt`에 있습니다.
 
@@ -36,7 +36,7 @@ Python 3.11 이상과(웹 미리보기 · Windows 아이콘 단계에는) Node.j
 ```bash
 python3 scripts/build.py web                    # dist/web  (정적 웹판)
 node scripts/preview.mjs --port 3000            # http://localhost:3000/ 에서 확인
-python3 scripts/build.py desktop -p linux-x64   # dist/Lucid-Studio-1.2.0-Linux-x64.zip
+python3 scripts/build.py desktop -p linux-x64   # dist/Lucid-Studio-1.3.0-Linux-x64.zip
 python3 scripts/build.py all                    # 전 플랫폼 + 웹 + 소스 ZIP + SHA256SUMS.txt
 ```
 
@@ -44,7 +44,7 @@ python3 scripts/build.py all                    # 전 플랫폼 + 웹 + 소스 Z
 
 구조, 프로그램별 수정 방법, 배포 절차, 알려진 한계는 [HANDOFF.md](https://github.com/WingedhussarYG/Hyeonjin-Jeong/blob/lucid-studio/HANDOFF.md)에 정리했습니다.
 
-## 다음 버전에서 바뀌는 것 (Writer PDF)
+## 1.3.0에서 바뀐 것 (Writer PDF)
 
 - 머리말 · 꼬리말을 새로 만들었습니다. 컴퓨터에 설치된 글꼴 선택, 글자 크기, 여백(pt), 왼쪽 · 가운데 · 오른쪽 위치별 개별 설정, 날짜 24종 · 쪽 번호 9종, 시작 번호, 전체 · 일부 · 홀수 · 짝수쪽 범위, 미리보기를 지원합니다. 다른 PDF 프로그램이 넣은 머리말도 바꾸거나 지울 수 있습니다.
 - 워터마크: 글자 · 그림 · PDF, 글꼴, 회전 · 대각선, 위치 · 이동, 불투명도, 화면/출력 표시, 쪽 범위, 여러 개 넣기와 편집.

@@ -1,7 +1,7 @@
 {
   "name": "lucid-studio",
   "productName": "Lucid Studio",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
   "main": "main.cjs",
   "license": "AGPL-3.0-or-later",

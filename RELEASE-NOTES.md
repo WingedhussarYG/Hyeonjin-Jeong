@@ -2,14 +2,23 @@
 
 | 운영체제 | 파일 | 실행 |
 | --- | --- | --- |
-| Windows 10 이상 (x64) | `Lucid-Studio-1.2.0-Windows-x64.zip` | 압축을 모두 풀고 `Lucid Studio.exe` |
-| macOS 13 이상 (Apple Silicon) | `Lucid-Studio-1.2.0-macOS-arm64.zip` | `Lucid Studio.app` 을 처음 한 번 Control-클릭 → 열기 |
-| macOS 13 이상 (Intel) | `Lucid-Studio-1.2.0-macOS-x64.zip` | 위와 같음 |
-| Linux x64 / ARM64 | `Lucid-Studio-1.2.0-Linux-x64.zip`, `Lucid-Studio-1.2.0-Linux-arm64.zip` | 폴더 안의 `./lucid-studio` |
-| 통합 소스 | `Lucid-Studio-1.2.0-Source.zip` | `python3 scripts/build.py all` |
+| Windows 10 이상 (x64) | `Lucid-Studio-1.3.0-Windows-x64.zip` | 압축을 모두 풀고 `Lucid Studio.exe` |
+| macOS 13 이상 (Apple Silicon) | `Lucid-Studio-1.3.0-macOS-arm64.zip` | `Lucid Studio.app` 을 처음 한 번 Control-클릭 → 열기 |
+| macOS 13 이상 (Intel) | `Lucid-Studio-1.3.0-macOS-x64.zip` | 위와 같음 |
+| Linux x64 / ARM64 | `Lucid-Studio-1.3.0-Linux-x64.zip`, `Lucid-Studio-1.3.0-Linux-arm64.zip` | 폴더 안의 `./lucid-studio` |
+| 통합 소스 | `Lucid-Studio-1.3.0-Source.zip` | `python3 scripts/build.py all` |
 | 제3자 소스 | `Third-Party-Source-FFmpeg-6.1.1.tar.xz`, `Third-Party-Source-MuPDF-1.28.1.tar.gz` | GPL · AGPL 구성 요소의 전체 소스 |
 
 서명 · 공증을 받지 않은 빌드입니다. Windows SmartScreen에서는 "추가 정보 → 실행"을 선택하고, macOS에서 열리지 않으면 터미널에서 `xattr -cr "Lucid Studio.app"` 을 실행한 뒤 다시 여세요. 파일 검증값은 `SHA256SUMS.txt`에 있습니다.
+
+## 1.3.0에서 바뀐 것 (Writer PDF)
+
+- 머리말 · 꼬리말을 새로 만들었습니다. 컴퓨터에 설치된 글꼴 선택, 글자 크기, 여백(pt), 왼쪽 · 가운데 · 오른쪽 위치별 개별 설정, 날짜 24종 · 쪽 번호 9종, 시작 번호, 전체 · 일부 · 홀수 · 짝수쪽 범위, 미리보기를 지원합니다. 다른 PDF 프로그램이 넣은 머리말도 바꾸거나 지울 수 있습니다.
+- 워터마크: 글자 · 그림 · PDF, 글꼴, 회전 · 대각선, 위치 · 이동, 불투명도, 화면/출력 표시, 쪽 범위, 여러 개 넣기와 편집.
+- 새 도구: 링크, 스탬프, 파일 첨부, 화면 캡처, 영역 형광펜, 물결 밑줄, 목차 편집, 주석 내보내기 · 가져오기 · 맞춤 · 속성, 양식 데이터(XFDF), 개인정보 찾아 지우기, 암호 · 권한 설정, 파일 크기 줄이기, HTML 저장, 글꼴 목록, 레이어, 인쇄, 연속 · 두 쪽 · 슬라이드 보기, 쪽 목록 패널.
+- 저장한 뒤 실행 취소하면 페이지 내용이 사라질 수 있던 문제와 형광펜 색이 탁하게 보이던 문제를 고쳤습니다.
+
+확인 범위: 웹판은 Linux의 Chromium에서 새 PDF 기능을 직접 조작해 확인했습니다. Windows · macOS 실기기 실행과 실제 프린터 출력은 확인하지 못했습니다. 설치된 글꼴 목록은 Chrome · Edge와 데스크톱판에서 제공되며, Firefox · Safari에서는 글꼴 파일을 불러와 씁니다.
 
 ## 1.2.0에서 바뀐 것
 

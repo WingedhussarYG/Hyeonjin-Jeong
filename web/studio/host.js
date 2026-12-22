@@ -81,7 +81,7 @@ function onDeliver(listener) {
 }
 
 window.lucidStudio = {
-  version:'1.2.0', library, programs:() => programs, open:openProgram,
+  version:'1.3.0', library, programs:() => programs, open:openProgram,
   settings:async () => getPreferences(), onDeliver
 };
 
@@ -131,7 +131,7 @@ if (current === 'shell') {
   window.studio = {
     web:true,
     programs:async () => programs,
-    info:async () => ({version:'1.2.0', platform:'web', arch:'', portable:false, data:'이 브라우저의 저장소', ffmpeg:false}),
+    info:async () => ({version:'1.3.0', platform:'web', arch:'', portable:false, data:'이 브라우저의 저장소', ffmpeg:false}),
     tabs:async () => ({tabs:[], active:null, mode:'window'}),
     open:openProgram, activate:async () => true, closeTab:async () => true, layout:async () => true,
     openFiles:async () => openFiles(await pickFiles()),

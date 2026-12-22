@@ -7,7 +7,7 @@ contextBridge.exposeInMainWorld('lucidDesktop',{
  writeRecovery:data=>ipcRenderer.invoke('lucid:recovery-write',data),
  onOpenFile:handler=>{ipcRenderer.on('lucid:open-file',(_e,data)=>handler(data));ipcRenderer.send('lucid:ready')}
 });
-contextBridge.exposeInMainWorld('lucidStudio',{version:'1.2.0',library:{list:q=>ipcRenderer.invoke('library:list',q),read:id=>ipcRenderer.invoke('library:read',{id}),add:(name,bytes,meta={})=>ipcRenderer.invoke('library:add-bytes',{name,bytes,...meta})},open:(program,options={})=>ipcRenderer.invoke('studio:open',{program,...options})});
+contextBridge.exposeInMainWorld('lucidStudio',{version:'1.3.0',library:{list:q=>ipcRenderer.invoke('library:list',q),read:id=>ipcRenderer.invoke('library:read',{id}),add:(name,bytes,meta={})=>ipcRenderer.invoke('library:add-bytes',{name,bytes,...meta})},open:(program,options={})=>ipcRenderer.invoke('studio:open',{program,...options})});
 
 contextBridge.exposeInMainWorld('lucidLanguage',{
   get:()=>ipcRenderer.invoke('language:get'),
