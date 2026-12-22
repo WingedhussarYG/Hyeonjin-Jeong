@@ -40,24 +40,52 @@ assert.equal(info.pages, 7);
 assert.deepEqual(current().slice(0, 4).map(t => t.slice(0, 7)), ['Page 1 ', 'Extra 3', 'Extra 1', 'Page 2 ']);
 engine.undo();
 
-// header and footer with tokens; applying again replaces the earlier band
-engine.runningText({band:'footer', center:'{page} / {pages}', right:'{file}', size:9});
-engine.runningText({band:'footer', center:'- {page} -'});
-engine.runningText({band:'header', left:'머리말 {date}', skipFirst:true});
-let page = engine.render(1, 1);
-const running = page.annotations.filter(a => a.data?.kind === 'running');
-assert.deepEqual(running.map(a => a.data.band + ':' + a.data.text).sort(), ['footer:- 2 -', 'header:머리말 ' + new Date().toISOString().slice(0, 10)].sort());
-assert.equal(engine.render(0, 1).annotations.filter(a => a.data?.band === 'header').length, 0);
+// header and footer: positions, ranges, numbering, replacing and removing
+const slot = (text, more = {}) => ({text, font:'', size:12, start:1, scope:'all', from:'', to:'', margin:{top:0, left:0, right:0, bottom:0}, ...more});
+const linesOf = index => engine.render(index, 1).lines.map(line => line.text);
+engine.setBand({band:'footer', slots:{center:slot('%d/%d page', {start:3}), right:slot('끝', {scope:'odd'})}});
+engine.setBand({band:'header', slots:{left:slot('머리말 %d', {scope:'part', from:2, to:4, margin:{top:17, left:23}})}});
+assert.deepEqual(linesOf(0).slice(1).sort(), ['3/5 page', '끝']);
+assert.deepEqual(linesOf(1).slice(1).sort(), ['4/5 page', '머리말 1']);
+assert.throws(() => engine.setBand({band:'header', slots:{left:slot('x', {scope:'part', from:4, to:2})}}), /끝 페이지/);
+{
+  // box height = size * (yMax + |descent|) of the font; the margin is measured from the page edge to that box
+  const line = engine.render(1, 1).lines.find(item => item.text.startsWith('머리말')), origin = line.chars[0].origin;
+  assert.ok(Math.abs(origin[0] - 23) < 0.5 && Math.abs(origin[1] - (17 + 12 * engine.fontMetrics.top / 1000)) < 0.6, 'header position ' + origin);
+}
+engine.setBand({band:'footer', slots:{center:slot('- %d -')}});          // replaces the centre only
+assert.deepEqual(linesOf(0).slice(1).sort(), ['- 1 -', '끝']);
+engine.setBand({band:'footer', slots:{center:null}});
+assert.deepEqual(linesOf(0).slice(1), ['끝']);
+assert.equal(engine.bandSettings('header').slots.left.text, '머리말 %d');
+assert.equal(engine.search('머리말').length, 3);
 
-// watermark: add, visible in rendering, then remove
-const before = engine.pageImage(0, 1).length;
-info = engine.watermark({text:'대외비 DRAFT', size:48, opacity:0.3, angle:45});
+// saving must leave the open document and its history intact
+{
+  const saved = engine.export();
+  assert.equal(textOf(saved).length, 5);
+  engine.arrange({order:[0, 1]}); engine.export(); engine.undo();
+  assert.equal(current().length, 5);
+  assert.ok(current().every((text, index) => text.includes(`Page ${index + 1} `)));
+  assert.ok(textOf(engine.export())[1].includes('머리말 1'));
+}
+
+// watermark: add, edit in place, remove
+const watermark = {type:'text', text:'대외비\nDRAFT', font:'', size:48, align:'center', color:'#ff0000', rotate:45, opacity:50, vertical:'middle', horizontal:'center', moveX:0, moveY:0, scope:'all', view:true, print:true};
+const before = engine.pageImage(0, 1);
+// Glyph caching may shift a pixel by one level, so pictures are compared pixel by pixel.
+const looksLike = png => { const [a, b] = [png, before].map(bytes => new mupdf.Image(bytes).toPixmap().getPixels().slice()); let worst = 0; a.forEach((value, i) => { worst = Math.max(worst, Math.abs(value - b[i])); }); if (process.env.DEBUG) console.log('worst', worst, a.length, b.length); return a.length === b.length && worst <= 1; };
+info = engine.setWatermark(watermark);
 assert.equal(info.changed, 5);
-assert.notEqual(engine.pageImage(0, 1).length, before);
-engine.watermark({text:'다시', size:30});                 // replaces rather than stacks
-info = engine.watermark({remove:true});
-assert.equal(info.changed, 5);
-assert.equal(engine.pageImage(0, 1).length, engine.pageImage(0, 1).length);
+assert.ok(!looksLike(engine.pageImage(0, 1)));
+engine.setWatermark({...watermark, id:info.id, text:'다시', scope:'even'});
+assert.equal(engine.watermarkList().length, 1);
+assert.ok(looksLike(engine.pageImage(0, 1)));
+engine.setWatermark({...watermark, id:info.id, view:false});                // print only
+assert.ok(looksLike(engine.pageImage(0, 1)));
+engine.removeWatermarks();
+assert.equal(engine.watermarkList().length, 0);
+assert.ok(looksLike(engine.pageImage(0, 1)));
 
 // bookmarks
 engine.addBookmark({title:'첫 장', page:0});

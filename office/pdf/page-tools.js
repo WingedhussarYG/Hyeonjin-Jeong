@@ -18,23 +18,6 @@ export function installPageTools(Engine, mupdf, tagOf) {
       for (const index of list) if (!Number.isInteger(index) || index < 0 || index >= total) throw Error('잘못된 페이지 번호가 있습니다.');
       return list;
     },
-    range(from = 0, to) {
-      const last = this.doc.countPages() - 1;
-      const start = Math.max(0, Math.min(last, Number.isInteger(from) ? from : 0));
-      const end = Math.max(start, Math.min(last, Number.isInteger(to) ? to : last));
-      return [start, end];
-    },
-    copyOf(document) { return this.compact(document); },
-    glyphs(text, size) {
-      let hex = '', width = 0;
-      for (const character of text) {
-        const glyph = this.font.encodeCharacter(character);
-        if (!glyph && character.trim()) throw Error('제공 글꼴에 없는 문자가 있습니다: ' + character);
-        hex += glyph.toString(16).padStart(4, '0');
-        width += this.font.advanceGlyph(glyph) * size;
-      }
-      return {hex, width};
-    },
     // Give the page its own resource dictionary (copying inherited entries) and return a named sub-dictionary.
     pageResources(pageObject, group) {
       const resources = this.doc.newDictionary();
@@ -79,7 +62,7 @@ export function installPageTools(Engine, mupdf, tagOf) {
         const map = output.newGraftMap();
         for (const index of pages) map.graftPage(-1, this.doc, index);
         map.destroy();
-        return this.copyOf(output);
+        return this.compact(output);
       } finally { output.destroy(); }
     },
     splitEvery(count) {
@@ -213,14 +196,22 @@ export function installPageTools(Engine, mupdf, tagOf) {
 
     // ---- attachments and comments -------------------------------------------------------------
     attachments() {
-      return Object.entries(this.doc.getEmbeddedFiles() || {}).map(([name, reference]) => {
+      const describe = (reference, name) => {
         let details = {};
         try { details = this.doc.getFilespecParams(reference) || {}; } catch {}
-        return {name, file:details.filename || name, type:details.mimetype || '', size:details.size || 0};
-      });
+        return {file:details.filename || name, type:details.mimetype || '', size:details.size || 0};
+      };
+      const list = Object.entries(this.doc.getEmbeddedFiles() || {}).map(([name, reference]) => ({name, ...describe(reference, name)}));
+      for (let index = 0; index < this.doc.countPages(); index++) {   // files pinned to a page
+        const page = this.page(index);
+        try { page.getAnnotations().forEach((annotation, id) => { if (annotation.getType() === 'FileAttachment') { const file = annotation.getFileSpec(); if (file) list.push({name:{page:index, id}, page:index, ...describe(file, annotation.getContents() || '첨부 파일')}); } }); } finally { page.destroy(); }
+      }
+      return list;
     },
     attachmentBytes(name) {
-      const reference = (this.doc.getEmbeddedFiles() || {})[name];
+      let reference = null;
+      if (typeof name === 'object') { const page = this.page(name.page); try { reference = page.getAnnotations()[name.id]?.getFileSpec(); } finally { page.destroy(); } }
+      else reference = (this.doc.getEmbeddedFiles() || {})[name];
       if (!reference) throw Error('첨부 파일을 찾지 못했습니다.');
       const buffer = this.doc.getEmbeddedFileContents(reference);
       if (!buffer) throw Error('첨부 파일 내용을 읽지 못했습니다.');

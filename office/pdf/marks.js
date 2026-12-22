@@ -372,16 +372,44 @@ export function installMarks(Engine, mupdf, tagOf) {
       if (properties.get('OCGs').isNull()) properties.put('OCGs', []);
       const groups = properties.get('OCGs');
       for (let i = 0; i < groups.length; i++) if (text(groups.get(i).get('LucidGroup')) === key) return groups.get(i);
+      const group = this.spareGroups?.[key] || this.newGroup(view, print);
+      this.listGroup(properties, group, view);
+      return group;
+    },
+    newGroup(view, print) {
       const state = on => on ? 'ON' : 'OFF';
-      const group = this.doc.addObject({Type:'OCG', Name:'(Watermark)', LucidGroup:`(${key})`, Usage:{View:{ViewState:state(view)}, Print:{PrintState:state(print)}, Export:{ExportState:state(view)}}});
-      groups.push(group);
+      return this.doc.addObject({Type:'OCG', Name:'(Watermark)', LucidGroup:`(v${+view}p${+print})`, Usage:{View:{ViewState:state(view)}, Print:{PrintState:state(print)}, Export:{ExportState:state(view)}}});
+    },
+    listGroup(properties, group, view) {
+      properties.get('OCGs').push(group);
       if (properties.get('D').isNull()) properties.put('D', {});
       const defaults = properties.get('D'), list = view ? 'ON' : 'OFF';
       if (defaults.get(list).isNull()) defaults.put(list, []);
       defaults.get(list).push(group);
       if (defaults.get('AS').isNull()) defaults.put('AS', []);
       for (const event of ['View', 'Print', 'Export']) defaults.get('AS').push({Event:event, Category:[event], OCGs:[group]});
-      return group;
+    },
+    // MuPDF reads a document's layers once, before the first page is drawn. The groups a watermark may need are made known
+    // at that moment and taken off the list again; one that ends up unused is dropped when the file is saved.
+    prepareLayers() {
+      const root = this.doc.getTrailer().get('Root'), original = root.get('OCProperties'), scratch = this.doc.newDictionary();
+      const copy = object => { const next = object.isArray() ? this.doc.newArray() : this.doc.newDictionary(); object.forEach((value, key) => { if (object.isArray()) next.push(value); else next.put(key, value); }); return next; };
+      if (original.isDictionary()) {
+        original.forEach((value, key) => scratch.put(key, value));
+        if (scratch.get('OCGs').isArray()) scratch.put('OCGs', copy(scratch.get('OCGs')));
+        if (scratch.get('D').isDictionary()) { scratch.put('D', copy(scratch.get('D'))); for (const key of ['ON', 'OFF', 'AS']) if (scratch.get('D').get(key).isArray()) scratch.get('D').put(key, copy(scratch.get('D').get(key))); }
+      }
+      if (!scratch.get('OCGs').isArray()) scratch.put('OCGs', []);
+      const known = new Set();
+      scratch.get('OCGs').forEach(group => known.add(text(group.get('LucidGroup'))));
+      this.spareGroups = {};
+      for (const [view, print] of [[true, true], [true, false], [false, true]]) {
+        const key = `v${+view}p${+print}`;
+        if (!known.has(key)) this.listGroup(scratch, this.spareGroups[key] = this.newGroup(view, print), view);
+      }
+      root.put('OCProperties', scratch);
+      this.doc.countLayers();
+      if (original.isNull()) root.delete('OCProperties'); else root.put('OCProperties', original);
     },
     drawWatermark(settings, picture, context) {
       const used = new Map(), {view = true, print = true} = settings, isText = settings.type !== 'image';
